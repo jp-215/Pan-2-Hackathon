@@ -31,7 +31,7 @@ def main() -> int:
                     help="pre-render schematic previs videos locally instead of calling PAN 2")
     args = ap.parse_args()
 
-    out_root = Path("out/prerendered")
+    from application_layer.config import OUT_DIR; out_root = OUT_DIR / "prerendered"
     if args.mock:
         from application_layer.pan2_client import MockPan2Client
         client = MockPan2Client(log_path=out_root / "api_log.jsonl")

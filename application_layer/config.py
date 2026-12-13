@@ -22,7 +22,17 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
+# Anchor everything to the repo root so the service behaves identically no
+# matter which directory it is launched from.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = PROJECT_ROOT / "out"
+ENV_PATH = PROJECT_ROOT / ".env"
+
+
+def from_root(path: str | Path) -> Path:
+    """Resolve a possibly-relative artifact path against the project root."""
+    p = Path(path)
+    return p if p.is_absolute() else PROJECT_ROOT / p
 
 _ALIASES = {
     "REFACTOR_API_KEY": ["PAN2_API_KEY", "REACTOR_API_KEY"],

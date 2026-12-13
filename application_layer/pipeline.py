@@ -14,7 +14,19 @@ from .scenarios import preset_plan
 from .sim import run_sim
 from .species import SpeciesProfile, load_species
 
-OUT_DIR = Path("out")
+from .config import OUT_DIR, PROJECT_ROOT
+
+
+def _rel(path: str | None) -> str | None:
+    """Artifact paths are stored relative to the project root so they map
+    directly onto the server's /out static mount for the frontend."""
+    if path is None:
+        return None
+    p = Path(path)
+    try:
+        return str(p.relative_to(PROJECT_ROOT))
+    except ValueError:
+        return str(p)
 
 
 def _renderer_name(client, chain: list[dict], out_dir: Path) -> str:
@@ -92,13 +104,18 @@ def run_branch(
         monitor = verify_chain(client, captions["clips"], chain, out_dir, species, result)
     (out_dir / "monitor.json").write_text(json.dumps(monitor, indent=2))
 
+    # Paths in the summary are project-root-relative: the frontend maps them
+    # straight onto the /out static mount regardless of the server's cwd.
+    for item in chain + [aftermath]:
+        item["video"] = _rel(item["video"])
+
     summary = {
         "species": species_id,
         "branch": result["branch"],
         "seed": seed,
         "dry_run": client.dry_run,
         "renderer": _renderer_name(client, chain, out_dir),
-        "out_dir": str(out_dir),
+        "out_dir": _rel(str(out_dir)),
         "clips": chain,
         "aftermath": aftermath,
         "monitor": monitor,

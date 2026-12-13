@@ -11,15 +11,20 @@ Legal outcomes are always worded as *potential* — this is not legal advice.
 ## Repo layout
 
 ```
-application_layer/   backend: sim engine, agents, captions, render clients, monitor, ingestion
-frontend/            web UI (vanilla HTML/JS/CSS served by server.py)
+application_layer/   backend microservice: router.py (API) -> handlers.py (business
+                     logic) -> orchestrator.py (job lifecycle + persistence);
+                     models.py (SQLAlchemy ORM) + schemas.py (Pydantic contract);
+                     main.py loads ALL env vars from .env before the app boots;
+                     plus the sim engine, captions, render clients, monitor, ingestion
+frontend/            React + TypeScript (Vite): bento-grid UI, reusable components,
+                     typed service hooks (useCatalog/useBranchRuns/usePlanner/useRunHistory)
 data/species/        species profiles (sourced rules + provenance; refreshed by ingest.py)
 run.py               CLI — simulate & render branches
 ingest.py            CLI — refresh species data from government sites (Apify + Claude)
-server.py            FastAPI app serving the API + frontend
+server.py            thin shim -> application_layer.main:app
 prerender.py         batch-render all preset branches (demo fallback assets)
 tests/               sim determinism, branch invariants, caption format
-out/                 per-run artifacts (gitignored)
+out/                 per-run artifacts + SQLite DB (gitignored)
 ```
 
 ## Setup

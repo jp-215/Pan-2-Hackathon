@@ -6,3 +6,6 @@ out/
 .env
 .DS_Store
 *.log
+node_modules/
+frontend/dist/
+application_layer/out/

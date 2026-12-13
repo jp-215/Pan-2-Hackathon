@@ -22,7 +22,7 @@ from application_layer.species import list_species, load_species
 def print_summary(summary: dict) -> None:
     print(f"\n=== {summary['species']} / {summary['branch']} (seed {summary['seed']}"
           f"{', DRY-RUN' if summary['dry_run'] else ''}) ===")
-    tl = json.loads((Path(summary["out_dir"]) / "timeline.json").read_text())
+    from application_layer.config import from_root; tl = json.loads((from_root(summary["out_dir"]) / "timeline.json").read_text())
     print(f"Events:")
     for e in tl["events"]:
         print(f"  [{e['t']:5.1f}s] {e['text']}")

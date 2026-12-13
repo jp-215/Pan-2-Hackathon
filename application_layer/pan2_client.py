@@ -37,6 +37,10 @@ class Pan2NotConfiguredError(Exception):
     """Raised when a real render is requested but no API key is configured."""
 
 
+from .config import OUT_DIR as _OUT_DIR
+
+DEFAULT_LOG_PATH = _OUT_DIR / "api_log.jsonl"
+
 # Durations the Reactor FastH3 models accept; other values are refused.
 REACTOR_SECONDS = [5.875, 8.0, 10.125, 12.25, 14.375]
 
@@ -61,9 +65,9 @@ class Pan2Client:
         api_key: Optional[str] = None,
         model: Optional[str] = None,
         dry_run: bool = False,
-        log_path: Path = Path("out/api_log.jsonl"),
+        log_path: Path = DEFAULT_LOG_PATH,
     ):
-        from .config import load_env
+        from .config import OUT_DIR, load_env
 
         load_env()  # .env -> os.environ (idempotent; real env vars win)
         self.base_url = (base_url or os.environ.get("PAN2_URL", "https://api.reactor.inc")).rstrip("/")
@@ -287,7 +291,7 @@ class SpacePan2Client(Pan2Client):
     frame enables i2v (which gives us clip chaining).
     """
 
-    def __init__(self, log_path: Path = Path("out/api_log.jsonl"),
+    def __init__(self, log_path: Path = DEFAULT_LOG_PATH,
                  num_steps: Optional[int] = None, height: int = 480, width: int = 832,
                  max_frames: Optional[int] = None):
         super().__init__(base_url="", dry_run=True, log_path=log_path)
@@ -363,7 +367,7 @@ class MockPan2Client(Pan2Client):
     rest of the pipeline — chaining, monitor, UI playback — runs unchanged
     while the hosted PAN 2 API spec is still unknown."""
 
-    def __init__(self, log_path: Path = Path("out/api_log.jsonl")):
+    def __init__(self, log_path: Path = DEFAULT_LOG_PATH):
         super().__init__(base_url="", dry_run=True, log_path=log_path)
         self.dry_run = False  # we do produce videos — just not via the network
 
