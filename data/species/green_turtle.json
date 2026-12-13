@@ -1,0 +1,43 @@
+{
+  "id": "green_turtle",
+  "name": "Green sea turtle (Hawaiʻi / honu)",
+  "animal_noun": "turtle",
+  "visitor_noun": "beachgoer",
+  "legal_status": [
+    "Threatened under the U.S. Endangered Species Act (ESA)",
+    "Protected under Hawaiʻi state law (HRS 195D); harassment prohibited"
+  ],
+  "scene_description": "A small sandy cove on the island of Hawaiʻi with black lava rock at both ends, clear shallow water, and light foot traffic on the beach.",
+  "animal_appearance": "A large green sea turtle, shell about one meter long with olive-brown mottled scutes, basking on the dry sand above the waterline.",
+  "pup_appearance": null,
+  "behavior_visuals": {
+    "resting": "basks flat and motionless on the sand, eyes half closed, flippers tucked",
+    "alert": "opens its eyes and lifts its head slightly, watching the people",
+    "moving_away": "pushes itself around with its front flippers and crawls slowly down the slope of sand toward the water",
+    "fleeing": "crawls in hurried lunges into the wash of the surf and swims off through the shallows",
+    "defensive": "pulls its head in against its shell and turns its back to the people",
+    "left_scene": "is no longer on the beach; flipper tracks in the sand lead into the water"
+  },
+  "retreat_destination": "the shallow surf",
+  "viewing_rule": {
+    "min_distance_m": 3.0,
+    "tier": "guideline",
+    "source": "NOAA Fisheries / Hawaiʻi DLNR viewing guidance: stay at least 10 ft (3 m) from sea turtles",
+    "note": "Viewing-distance guideline, not a codified distance law; harassment is prohibited under the ESA and state law at any distance."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 15.0,
+  "leave_scene_distance_m": 8.0,
+  "animal_speed_m_s": {
+    "moving_away": 0.15,
+    "fleeing": 0.4
+  },
+  "lighting": "Warm late-afternoon sunlight from over the water; long soft shadows across the sand, glitter on the shallow swell.",
+  "init_frame": "A wide, eye-level view across the cove. The turtle basks on dry sand in the mid-ground right of frame. The visitor stands on the beach at the left of frame, well away from the turtle. Black lava rocks and clear shallow water fill the background.",
+  "fallback_scene": "A calm documentary scene of a small Hawaiian cove. A green sea turtle basks on the sand while a person stands far away and quietly watches it. Nothing else happens; the scene stays peaceful.",
+  "provenance": {
+    "method": "curated_seed (DEPRECATED)",
+    "note": "Hand-authored from agency guidance during the hackathon. Run uv run python ingest.py --all (needs APIFY_TOKEN) to replace sourced fields with Apify-crawled government data.",
+    "retrieved": null
+  }
+}

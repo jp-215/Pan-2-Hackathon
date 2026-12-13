@@ -1,0 +1,48 @@
+{
+  "id": "monk_seal",
+  "name": "Hawaiian monk seal",
+  "animal_noun": "seal",
+  "visitor_noun": "beachgoer",
+  "legal_status": [
+    "Endangered under the U.S. Endangered Species Act (ESA)",
+    "Protected under the Marine Mammal Protection Act (MMPA), which prohibits harassment"
+  ],
+  "scene_description": "A quiet sandy beach on the island of Oʻahu, Hawaiʻi. Turquoise water, low gentle surf, a few black lava rocks at the waterline, green naupaka shrubs behind the sand.",
+  "animal_appearance": "An adult Hawaiian monk seal, about two meters long, with smooth gray-brown fur and a pale cream belly, lying on wet sand a few meters from the waterline.",
+  "pup_appearance": "A small black-coated monk seal pup lying pressed against the mother's side.",
+  "behavior_visuals": {
+    "resting": "lies motionless on its side on the sand with its eyes closed, flippers relaxed",
+    "alert": "raises its head off the sand, eyes open, turned toward the people, nostrils flaring",
+    "moving_away": "rolls upright and galumphs heavily across the sand toward the water, pausing to look back",
+    "fleeing": "moves fast across the last stretch of sand, slides into the surf and swims away from shore",
+    "defensive": "rears its head and chest up between the people and its pup, mouth open, giving a hoarse bellow",
+    "left_scene": "is no longer on the beach; a wide drag mark in the wet sand leads into the surf"
+  },
+  "retreat_destination": "the ocean surf",
+  "viewing_rule": {
+    "min_distance_m": 15.2,
+    "tier": "guideline",
+    "source": "NOAA Fisheries Pacific Islands marine wildlife viewing guidelines: stay at least 50 ft (15.2 m) from Hawaiian monk seals",
+    "note": "Viewing-distance guideline, not a codified distance law; the MMPA and ESA prohibit harassment at any distance."
+  },
+  "mother_pup_rule": {
+    "min_distance_m": 45.7,
+    "tier": "guideline",
+    "source": "NOAA Fisheries Pacific Islands guidelines: stay at least 150 ft (45.7 m) from a mother monk seal with a pup",
+    "note": "Mothers with pups are easily disturbed and can be aggressive in defense of a pup."
+  },
+  "start_distance_m": 30.0,
+  "leave_scene_distance_m": 12.0,
+  "animal_speed_m_s": {
+    "moving_away": 0.6,
+    "fleeing": 1.5
+  },
+  "lighting": "Bright late-morning Hawaiian sunshine from high over the ocean; crisp shadows on the sand, sparkling highlights on the water, natural saturated color.",
+  "init_frame": "A wide, eye-level view along the beach. The seal rests on wet sand in the mid-ground right of frame, a few meters from the low surf. The visitor stands on dry sand at the left of frame, far from the seal. Empty beach, footprints, and low green shrubs fill the background.",
+  "fallback_scene": "A calm documentary scene of a quiet Hawaiian beach. A gray seal rests on the sand near the water while a person stands far away on the dry sand and quietly watches it. Nothing else happens; the scene stays peaceful.",
+  "provenance": {
+    "method": "curated_seed (DEPRECATED)",
+    "note": "Hand-authored from agency guidance during the hackathon. Run uv run python ingest.py --all (needs APIFY_TOKEN) to replace sourced fields with Apify-crawled government data.",
+    "retrieved": null
+  }
+}

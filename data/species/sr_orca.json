@@ -1,0 +1,49 @@
+{
+  "id": "sr_orca",
+  "name": "Southern Resident killer whale",
+  "animal_noun": "whale",
+  "visitor_noun": "kayaker",
+  "legal_status": [
+    "Endangered under the U.S. Endangered Species Act (ESA; Southern Resident DPS)",
+    "Protected under the Marine Mammal Protection Act (MMPA)",
+    "Washington state vessel-distance law RCW 77.15.740"
+  ],
+  "scene_description": "Open water in the Salish Sea off San Juan Island, Washington. Calm gray-green water, forested shoreline far in the background, overcast sky.",
+  "animal_appearance": "An adult Southern Resident killer whale with a tall black dorsal fin and white saddle patch, surfacing slowly as it travels parallel to shore.",
+  "pup_appearance": "A small orca calf surfacing close beside the adult.",
+  "behavior_visuals": {
+    "resting": "travels slowly at the surface in a relaxed pattern, blowing between unhurried surfacings",
+    "alert": "shortens its surfacing intervals and changes heading slightly away from the kayak",
+    "moving_away": "turns away and increases pace, surfacing farther from the kayak each time",
+    "fleeing": "dives long and resurfaces far away, moving fast away from the kayak",
+    "defensive": "surfaces between the kayak and the calf, slapping the water with its tail",
+    "left_scene": "is gone from the area; the water is empty out to the horizon"
+  },
+  "retreat_destination": "open water away from shore",
+  "viewing_rule": {
+    "min_distance_m": 914.0,
+    "tier": "state_law",
+    "source": "RCW 77.15.740 (in force since Jan 1, 2025): vessels, including kayaks, must stay 1,000 yards (914 m) from Southern Resident orcas",
+    "note": "A violation is a natural-resource infraction with a fine of $500. Applies to all vessels including kayaks and paddleboards."
+  },
+  "mother_pup_rule": {
+    "min_distance_m": 914.0,
+    "tier": "state_law",
+    "source": "RCW 77.15.740 applies regardless of calf presence; calves are, additionally, especially vulnerable to vessel disturbance",
+    "note": "Same 1,000 yd distance; disturbance of a calf raises conservation concern."
+  },
+  "start_distance_m": 940.0,
+  "leave_scene_distance_m": 2000.0,
+  "animal_speed_m_s": {
+    "moving_away": 2.0,
+    "fleeing": 5.0
+  },
+  "lighting": "Soft overcast daylight over open water; even gray light, muted reflections, no hard shadows.",
+  "init_frame": "A wide, eye-level view across open water from a second boat's deck. The orca's dorsal fin cuts the surface in the mid-ground right of frame. A sea kayaker paddles at the far left of frame, very far from the whale. Forested shoreline lies on the horizon.",
+  "fallback_scene": "A calm documentary scene of open water in the Salish Sea. A killer whale surfaces far in the distance while a kayaker watches from very far away. Nothing else happens; the scene stays peaceful.",
+  "provenance": {
+    "method": "curated_seed (DEPRECATED)",
+    "note": "Hand-authored from agency guidance during the hackathon. Run uv run python ingest.py --all (needs APIFY_TOKEN) to replace sourced fields with Apify-crawled government data.",
+    "retrieved": null
+  }
+}

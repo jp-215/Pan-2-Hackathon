@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What-if · endangered species encounters</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🦭 What if I approach this animal?</h1>
+    <p class="sub">Agent simulation decides what happens · PAN&nbsp;2 renders it · a monitor checks the video against the sim.
+      Legal outcomes are worded as <em>potential</em> — this is not legal advice.</p>
+  </header>
+
+  <section class="controls">
+    <label>Species
+      <select id="species"></select>
+    </label>
+    <div id="branches" class="branches"></div>
+    <div class="whatif-row">
+      <input id="whatif-text" type="text" placeholder='Or ask your own: "what if I feed it?"'>
+      <button id="whatif-btn">Plan it</button>
+    </div>
+    <div class="run-row">
+      <label class="render-toggle">Video:
+        <select id="mode">
+          <option value="dry" selected>play existing renders / captions (no new rendering)</option>
+          <option value="pan2">hosted realistic render (Reactor FastH3-Omni)</option>
+          <option value="mock">local sim previs (schematic video — overwrites hosted renders!)</option>
+          <option value="space">PAN 2 weights via HF Space (needs HF PRO)</option>
+        </select>
+      </label>
+      <button id="run-btn" class="primary">Run selected branches</button>
+      <button id="playall-btn" hidden>▶ Play all side by side</button>
+    </div>
+  </section>
+
+  <section id="plan-review" class="plan-review" hidden>
+    <h3>Review the planned actions before running</h3>
+    <p id="plan-summary"></p>
+    <textarea id="plan-json" rows="10" spellcheck="false"></textarea>
+    <div><button id="plan-run" class="primary">Run this plan</button>
+         <button id="plan-cancel">Cancel</button></div>
+  </section>
+
+  <main id="results" class="results"></main>
+
+  <section class="sources">
+    <h2>Sources &amp; modelling assumptions</h2>
+    <p>Items marked <span class="badge sourced">SOURCED</span> come from law or agency guidance.
+       Items marked <span class="badge assumption">MODELLING ASSUMPTION</span> are hand-tuned simulation
+       parameters with no biological or legal authority.</p>
+    <div id="sources-rules"></div>
+    <details><summary>All modelling assumptions</summary>
+      <table id="assumptions-table"></table>
+    </details>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

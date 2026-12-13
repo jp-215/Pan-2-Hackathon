@@ -1,0 +1,133 @@
+You are building a hackathon project for the PAN 2 | IFM hackathon: a "what if" simulator for
+encounters with endangered species. A user asks "what if I approach this animal?"; two groups of
+agents (people and wildlife) simulate the encounter in one shared world; PAN 2 (a world model that
+generates video) renders each branch as video so the outcomes can be compared side by side; a
+monitor checks that each video matches what the simulation says happened.
+
+## Core principle
+The agent simulation is the source of truth. PAN 2 only renders it. Never let the video decide
+outcomes.
+
+## v1 scope
+One scene: a resting Hawaiian monk seal on a beach in Hawaiʻi. Four preset branches from the same
+starting point:
+1. "respect": the visitor stays about 25 m away, observes with a zoom lens, then backs off
+2. "selfie": the visitor walks to about 3 m and takes a selfie
+3. "touch_dog": the visitor approaches, lets a dog off the leash, then touches the seal
+4. "mom_pup": the visitor approaches a mother with a pup to about 4 m
+Stretch goals: a green sea turtle, then Southern Resident orcas, to show the rules system
+works for other species.
+
+## Species and rules (store as editable data, not hard-coded logic)
+Each species profile: name, legal status, scene description, animal appearance, a visual
+description for each behaviour state, the retreat destination, and a viewing rule
+{min_distance_m, tier: guideline|state_law|federal_law, source, note}, plus an optional
+mother-and-pup rule.
+Sourced values:
+- Hawaiian monk seal: 50 ft (15.2 m), guideline (NOAA Pacific Islands); mother with pup:
+  150 ft (45.7 m), guideline. Endangered under the ESA and protected under the MMPA, which
+  prohibits harassment.
+- Green sea turtle (Hawaiʻi): 10 ft (3 m), guideline. Threatened under the ESA.
+- Southern Resident killer whale: 1,000 yd (914 m), state law (RCW 77.15.740, in force since
+  Jan 1 2025, applies to all vessels including kayaks; the infraction fine is $500).
+Label everything else (stress thresholds, crowd growth, ranger delay) as MODELLING ASSUMPTIONS,
+both in the code and in the UI.
+
+## Agents (tick-based, dt = 0.5 s, about 30 s of sim time per branch, seeded RNG)
+People:
+- Visitor: runs the what-if as a timed action plan. Actions: observe, approach(target_m,
+  speed), selfie, touch, feed, dog_off_leash, retreat(target_m). Tracks its distance and the
+  dog's distance.
+- Bystanders: copycat crowd. Grows when the visitor is inside the buffer and the animal is
+  visibly reacting; disperses when the animal leaves.
+- Ranger: the chance of a report rises with crowd size; the ranger arrives after a delay;
+  enforcement outcome depends on the rule's tier.
+Wildlife:
+- Animal: stress level from 0 to 1. Behaviour states: resting → alert → moving_away →
+  fleeing (leaves the scene), or defensive when it has a pup and the threat is under 5 m.
+  Stress rises with closeness, actions (touch causes a big jump), dog proximity and crowd size,
+  multiplied for a mother with a pup; it decays when nothing is pressing on the animal.
+- Ecology: turns the encounter into consequences hours to days later and over a season, and
+  sets risk flags: physical_contact, dog_contact_risk, bite_risk, pup_separation_risk.
+How the groups affect each other each tick: people → animal stress; animal behaviour → crowd
+size and reports.
+
+Enforcement outcome wording is always "potential". Example logic: no time inside the buffer →
+no violation; touch or dog contact → potential federal harassment case (ESA/MMPA); a guideline
+breach where the animal reacted → disturbance may amount to harassment; a guideline breach with
+no reaction → education or warning; a state-law breach → state infraction.
+
+## Input
+Preset branches, plus free text ("what if I feed it?") that an LLM turns into a timed action
+plan, shown to the user for review before it runs.
+
+## Output per branch, over three time spans
+1. Seconds: 2–3 chained PAN 2 clips of about 10 s each.
+2. Hours: one short aftermath clip (empty beach with a ranger putting up a sign, or the seal
+   still resting).
+3. A season: a text card with a small chart.
+Also: timeline JSON (distance, stress, crowd, behaviour per tick), events list, an enforcement
+summary (closest approach, seconds inside the buffer, outcome) and risk flags.
+
+## PAN 2 facts (from the IFM docs)
+- PAN 2 = an LLM "conceptual" backbone that writes a time-grounded structured state (scene
+  attributes, plus timed events bound to actors, plus camera motion) and a 29B diffusion video
+  backbone that renders it.
+- Each step takes an optional start image plus text with an action and a duration. Multi-step
+  runs chain by using the LAST FRAME of one clip as the image input for the next.
+- Clips can be up to 20 s. Defaults: 704x1248 at 24 fps; num_frames must be 4n+1.
+- FastPAN2: distilled, about 10x faster (a 10 s clip in 4.7 s vs 46.4 s on 8 B300 GPUs), with
+  similar quality. Use it for live branching; use full PAN 2 for pre-rendered hero clips.
+- Long plans compound errors (75% of individual steps succeed but only 34% of full plans), so
+  keep chains to 4 clips or fewer.
+- The safety checker is on by default, checks prompts and outputs, and raises on anything it
+  blocks. Catch this, report it clearly, and support a toned-down fallback caption for each
+  scene.
+- Caption format: match inference/prompts/examples.json and docs/inference.md in
+  github.com/ifm-ai/PAN2. Keep caption rendering in ONE function so it is easy to adapt.
+- A HOSTED PAN 2 instance is provided by the hackathon. Its API spec (endpoint, auth,
+  synchronous vs job+poll, how image input is passed, model names, quotas) is NOT yet known.
+  Isolate all protocol code in one client module with submit/fetch methods, configured by env
+  vars (PAN2_URL, PAN2_API_KEY, PAN2_MODEL). Provide a dry-run mode that writes captions to
+  disk without calling the API.
+
+## Caption construction (from the sim, per clip)
+Scene line → fixed camera line (static wide side shot, eye level, person and animal both in
+frame, photorealistic documentary) → actors with their states at the start of the clip →
+"Timeline (N seconds):" with event lines like "[3.0s] The visitor walks toward the seal." taken
+from the sim events (animal behaviour changes, human actions, crowd milestones, ranger arrival)
+→ end state. Use a fixed seed and the same scene and camera text across branches so they look
+comparable.
+
+## Monitor
+After each clip, sample about 3 frames near the end and ask a vision LLM a checklist built from
+the sim state at the end of the clip: Is the animal present? Does its behaviour match? Is the
+person at about the right distance (within 50%)? Is there a dog? A crowd of about N? A ranger?
+Return JSON answers. If it finds drift, regenerate the clip up to N times, then mark it
+"unverified". If no vision LLM key is set, output the checklist unscored.
+
+## UI
+Branch picker, side-by-side video players, a timeline synced to playback (distance, stress,
+crowd), a consequences and enforcement panel, and a sources panel. Sourced facts and modelling
+assumptions are visibly distinguished.
+
+## Non-functional
+- A pre-render script for all four preset branches (fallback if the hosted instance is slow or
+  down).
+- Reproducible from a seed. Log API calls and quota use.
+- Legal outcomes are worded as "potential"; this is not legal advice.
+
+## Out of scope
+Real biological stress modelling, legal advice, live camera input, chains longer than about 4
+clips.
+
+## Suggested structure
+whatif/species.py, agents.py, sim.py, scenarios.py, prompts.py (sim → captions),
+pan2_client.py, monitor.py; run.py (CLI: --species, --branch, --dry-run); a simple web UI;
+README listing the sources and the open questions.
+
+## Work order
+1. Species data + agents + sim, with a dry-run printing timelines and captions for all four
+   branches. 2. PAN 2 client (stub protocol until we get the spec). 3. Clip chaining.
+4. Monitor. 5. UI. 6. Pre-render script.
+Ask me before guessing anything about the hosted API.
