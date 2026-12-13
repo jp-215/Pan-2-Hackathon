@@ -1,0 +1,45 @@
+{
+  "id": "apes",
+  "name": "Ape",
+  "animal_noun": "ape",
+  "visitor_noun": "forest trekker",
+  "legal_status": [
+    "No sourced legal status in our data for this species"
+  ],
+  "scene_description": "A sun-dappled clearing in a central African lowland rainforest, where a fruiting fig tree rises above a tangle of buttress roots, ferns and a narrow muddy trail.",
+  "animal_appearance": "A heavily built adult great ape with coarse black hair, long muscular arms, a bare dark face with small amber eyes, and a low-slung posture resting on the knuckles of its hands.",
+  "pup_appearance": "A small infant with sparse fluffy black hair, an oversized pale-pink face and ears, clinging to the adult's belly or riding high on its back.",
+  "behavior_visuals": {
+    "resting": "Sits among the buttress roots pulling figs to its mouth, grooming its forearm, occasionally scratching its shoulder and glancing up into the canopy.",
+    "alert": "Freezes mid-chew, lifts its head, turns to face the trail with lips drawn into a tight line and shoulders tensed, one hand still gripping a branch.",
+    "moving_away": "Rises onto all fours and knuckle-walks steadily away through the ferns, pausing once to look back over its shoulder before slipping behind a buttress root.",
+    "fleeing": "Explodes into motion with a loud bark, crashing low through the undergrowth and swinging up into a sapling, hair bristling, branches whipping behind it.",
+    "defensive": "Stands upright with hair erect to double its bulk, mouth open in a wide grimace, slapping the ground and dragging a broken branch in a short bluff charge before wheeling aside.",
+    "left_scene": "Empty clearing with crushed ferns, scattered half-eaten figs and a swaying branch, the muddy trail quiet except for drifting insects."
+  },
+  "retreat_destination": "the dense vine-choked undergrowth beneath the fig tree",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 25.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.1,
+    "fleeing": 5.5
+  },
+  "lighting": "Soft greenish midmorning light filtering through the canopy in scattered bright shafts onto the leaf litter.",
+  "init_frame": "A wide frame of the misted rainforest clearing: the dark ape sits mid-ground among buttress roots beneath the fig tree, while a lone forest trekker in a rain jacket stands small at the far end of the muddy trail.",
+  "fallback_scene": "The trekker crouches quietly at the edge of the clearing with binoculars raised, watching from a distance while the ape feeds undisturbed in the dappled light.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/apes"
+    ],
+    "retrieved": "2026-12-13T21:21:37Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

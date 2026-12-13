@@ -12,4 +12,5 @@ class PlanResponse(BaseModel):
     plan: list[dict]
     has_dog: bool
     has_pup: bool
+    group_size: int = 0
     summary: str

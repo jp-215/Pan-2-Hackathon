@@ -9,15 +9,28 @@ export function SpeciesSelect({
   value: string;
   onChange: (id: string) => void;
 }) {
+  const curated = species.filter((s) => s.origin !== "ifaw");
+  const ifaw = species.filter((s) => s.origin === "ifaw");
   return (
     <label>
       Species{" "}
       <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {species.map((s) => (
-          <option key={s.id} value={s.id}>
-            {s.name}
-          </option>
-        ))}
+        <optgroup label="Curated (sourced viewing rules)">
+          {curated.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </optgroup>
+        {ifaw.length > 0 && (
+          <optgroup label={`IFAW directory (${ifaw.length} · profile auto-generated)`}>
+            {ifaw.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </optgroup>
+        )}
       </select>
     </label>
   );

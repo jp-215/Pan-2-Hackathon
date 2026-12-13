@@ -56,3 +56,9 @@ class RunOut(BaseModel):
     created_at: datetime
     clips: list[ClipOut] = []
     monitor_results: list[MonitorOut] = []
+
+
+class DebriefOut(BaseModel):
+    job_id: str
+    text: str                 # ranger-voice explanation grounded in sim + IFAW notes
+    sources: list[str] = []   # what the text was grounded in (rule, IFAW url)

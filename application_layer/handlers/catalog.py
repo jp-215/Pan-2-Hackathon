@@ -4,6 +4,7 @@ from ..models import CatalogResponse, SpeciesMeta
 from ..scenarios import BRANCH_INFO, BRANCHES
 from ..sim import MODELLING_ASSUMPTIONS
 from ..species import list_species, load_species
+from ..species_gen import catalog_entries
 
 
 def get_catalog() -> CatalogResponse:
@@ -16,7 +17,9 @@ def get_catalog() -> CatalogResponse:
             mother_pup_rule=sp.raw.get("mother_pup_rule"),
             scene_description=sp.scene_description,
             provenance=sp.raw.get("provenance"),
+            origin="curated",
         ))
+    species.extend(SpeciesMeta(**e) for e in catalog_entries())
     return CatalogResponse(
         species=species,
         branches=[{"id": b, "info": BRANCH_INFO[b]} for b in BRANCHES],

@@ -64,3 +64,22 @@ def test_state_law_species_outcome():
     r = simulate_branch(sp, "selfie", seed=42)  # kayaker closes to 3 m: deep inside 914 m
     assert r["enforcement"]["rule_applied"]["tier"] == "state_law"
     assert r["enforcement"]["severity"] in ("state", "federal")
+
+
+def test_all_preset_branches_simulate():
+    """Every preset branch (incl. feed/chase/paparazzi) produces a full
+    deterministic sim result with enforcement."""
+    from application_layer.scenarios import BRANCHES
+
+    for branch in BRANCHES:
+        r = run(branch)
+        assert r["timeline"], branch
+        assert r["enforcement"]["outcome"], branch
+        assert run(branch) == r, f"{branch} not deterministic"
+
+
+def test_chase_is_worse_than_respect():
+    chase, respect = run("chase"), run("respect")
+    assert chase["enforcement"]["closest_approach_m"] < respect["enforcement"]["closest_approach_m"]
+    assert chase["enforcement"]["severity"] != "none"
+    assert respect["enforcement"]["severity"] == "none"

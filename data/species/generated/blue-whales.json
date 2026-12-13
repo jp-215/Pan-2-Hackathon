@@ -1,0 +1,45 @@
+{
+  "id": "blue-whales",
+  "name": "Blue whale",
+  "animal_noun": "blue whale",
+  "visitor_noun": "whale-watching tourist",
+  "legal_status": [
+    "IUCN Red List: endangered (per IFAW, https://www.ifaw.org/animals/blue-whales)"
+  ],
+  "scene_description": "An open stretch of deep blue ocean under a wide horizon, with long swells rolling past and scattered seabirds wheeling over a krill patch that stains the water rust-pink.",
+  "animal_appearance": "An immense mottled blue-grey whale up to 33 metres long, its broad flat head and narrow ridge running to a tiny dorsal fin far down the back, pleated throat grooves beneath and a tall columnar blow rising when it surfaces.",
+  "pup_appearance": "A roughly 8-metre calf, a paler slate-blue miniature of its mother, swimming tucked close against her flank and surfacing with a shorter, bushier blow.",
+  "behavior_visuals": {
+    "resting": "Logging just under the surface, moving barely at all, only the long back and tiny dorsal fin breaking the swell as it exhales slow, lazy blows every few minutes.",
+    "alert": "The blow becomes shorter and more frequent, the body stiffens near the surface and the whale angles its head slightly away, holding a straighter line through the water.",
+    "moving_away": "It cruises off at an easy pace, back arching through a smooth series of shallow surfacings, each blow a little further along the horizon as the slick footprints trail behind.",
+    "fleeing": "It dives hard, the back rolling high and tail stock flexing as it drives away just beneath the surface, pushing a visible bow wave and surfacing far off with explosive, hurried blows.",
+    "defensive": "With a calf alongside, the mother slides her bulk between the boat and the young whale, rolling slightly to keep it on her far flank and slapping the surface with her broad flukes.",
+    "left_scene": "Only a fading glassy footprint on the swell, a drifting haze of blow and the empty rolling blue where the whale had been."
+  },
+  "retreat_destination": "the open water beyond the krill patch",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 38.0,
+  "leave_scene_distance_m": 60.0,
+  "animal_speed_m_s": {
+    "moving_away": 2.2,
+    "fleeing": 13.0
+  },
+  "lighting": "Bright midday sun glinting hard off the swell, with the whale's blow lit silver against a hazy blue horizon.",
+  "init_frame": "A wide aerial-style frame of open ocean: the vast blue-grey whale lies mid-ground just under the surface, its blow drifting, while a small whale-watching boat with a lone tourist at the rail sits far off near the edge of the shot.",
+  "fallback_scene": "The tourist stays at the boat rail with binoculars while the whale cruises and blows unhurried in the distance, the engine idle and the swell rolling calmly between them.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/blue-whales"
+    ],
+    "retrieved": "2026-12-13T22:45:13Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

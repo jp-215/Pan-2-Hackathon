@@ -22,12 +22,15 @@ against the sim. Original spec: `prompt.txt`.
 ## Commands
 
 ```bash
-uv sync && uv run pytest                      # install + 14 tests (sim determinism, branch invariants, caption format)
+uv sync && uv run pytest                      # install + 21 tests (sim determinism, branch invariants, caption format, intelligence)
 uv run python run.py --all --dry-run          # simulate 4 preset branches, no network
 uv run python run.py --all                    # hosted realistic render (cached: only missing clips render)
 uv run python run.py --all --mock             # local schematic previs (WARNING: overwrites hosted renders)
 uv run python run.py --species monk_seal --what-if "what if I feed it?"   # free-text plan (reviewed before run)
 uv run python ingest.py --all                 # refresh species data (Apify crawl + Claude extraction; needs APIFY_TOKEN)
+uv run python ingest_ifaw.py                  # scrape ifaw.org/animals (Apify + Claude IUCN extraction) -> data/ifaw/
+uv run python load_mongo.py                   # data/ifaw/ -> MongoDB collections animals / animal-behavior / characteristics
+uv run python mcp_server.py                   # stdio MCP server "animal-intel" over that data (registered in .mcp.json)
 uv run uvicorn server:app --port 8000         # backend (serves frontend/dist + /api + /out)
 cd frontend && npm run dev                    # React dev server on :5173, proxies /api + /out to :8000
 cd frontend && npm run build                  # production bundle -> frontend/dist (tsc strict + vite)
@@ -67,6 +70,24 @@ so launching from any directory works (`python application_layer/main.py` includ
 - `ingest.py` — Apify Website Content Crawler over government pages
   (GOV_SOURCES: NOAA, RCW 77.15.740) + Claude quote-backed extraction →
   updates `data/species/*.json` with a `provenance` block.
+- Animal intelligence (IFAW): `ifaw.py` (async Apify crawl of ifaw.org/animals
+  + Claude IUCN-status extraction from evidence sentences — regex alone misfires
+  on prose about OTHER species) → `data/ifaw/`; `mongo_store.py` buckets page
+  sections (heading keywords + paragraph fallback; H1 titles never trusted)
+  and upserts MongoDB `animals`/`animal-behavior`/`characteristics`;
+  `intelligence.py` is the single query layer (Mongo first, data/ifaw/ cache
+  fallback) behind `/api/animals*`, `/api/species/{id}/intel`, the planner's
+  behaviour notes, and `mcp_server.py` (stdio MCP "animal-intel", .mcp.json).
+  Sim species map via `SPECIES_TO_IFAW` — sr_orca stays unmapped (no IFAW page;
+  never borrow facts from a related species).
+- `species_gen.py` — ALL 112 IFAW animals are selectable in the UI dropdown
+  (catalog `origin: "ifaw"` entries). `ensure_species()` (used by pipeline,
+  planner, run.py) generates a full cinematic profile on first use (one Claude
+  call from the scraped IFAW text), cached in `data/species/generated/`.
+  Their viewing rule is a 25 m MODELLING ASSUMPTION default (no sourced
+  distances exist); start distance is pinned to 30–40 m so preset branches
+  stay meaningful inside the 30 s sim. Curated profiles always win over
+  generated ones.
 
 **Frontend — `frontend/` (React 18 + TypeScript, Vite, bento-grid UI):**
 - Service hooks in `src/hooks/`: `useCatalog`, `useBranchRuns` (job polling),
@@ -82,7 +103,10 @@ so launching from any directory works (`python application_layer/main.py` includ
 - `REFACTOR-API-KEY` — hackathon Reactor key (aliased to `PAN2_API_KEY`). sic: "REFACTOR".
 - `ANTHROPIC_API_KEY` — free-text planner, vision monitor, ingestion extraction
   (`WHATIF_LLM_MODEL` override, default `claude-opus-5`).
-- `APIFY_TOKEN` — **NOT yet provided**; `ingest.py` blocks with instructions until set.
+- `APIFY_TOKEN` — set; used by `ingest.py` and `ingest_ifaw.py`.
+- `MONGO_DB_CONNECTION_STRING` — MongoDB (db `pan2`) for the scraped IFAW
+  animal intelligence; absent/unreachable → `intelligence.py` falls back to
+  the `data/ifaw/` scrape cache.
 - `PAN2_URL`/`PAN2_MODEL` — default `https://api.reactor.inc` / `reactor/fast-h3-omni`.
 - `DATABASE_URL` — default SQLite at project root `out/whatif.db`.
 
@@ -97,7 +121,22 @@ so launching from any directory works (`python application_layer/main.py` includ
 - With `ANTHROPIC_API_KEY` set, even dry-run scores the monitor checklist
   (≈3 Claude vision calls per branch) — jobs take ~30–60 s, not instant.
 - Mock mode overwrites hosted renders in place (labeled in the UI). The UI's
-  default mode is "play existing renders" and never renders anything new.
+  default mode is "play existing renders" and never renders anything new —
+  EXCEPT the species habitat preview (`preview.py`, `/api/preview/{id}`):
+  selecting a species auto-renders ONE ambient 10 s clip (no visitor, not a
+  sim branch, cached forever in `out/previews/`), toggleable in the dashboard
+  card. A hosted request upgrades a mock preview; pre-render the demo set with
+  `uv run python prerender_previews.py --endangered`. 10 preset branches exist
+  (respect/selfie/touch_dog/mom_pup/feed/chase/paparazzi/drone/boombox/crowd);
+  the action vocabulary is observe/approach/selfie/touch/feed/dog_off_leash/
+  retreat/drone/play_music plus a `group_size` scenario field (friends join the
+  crowd at t=0). Drone/noise stress the animal regardless of the ground buffer
+  (new MODELLING_ASSUMPTIONS entries) and carry their own enforcement wording.
+  `POST /api/job/{id}/debrief` = ranger debrief: one cached Claude call grounded
+  ONLY in the sim event log + sourced rule + IFAW behaviour text. The UI
+  auto-runs the "respect" baseline alongside risky branches (toggleable) and
+  shows an outcome-comparison table; the KPI row adds a rarity-weighted impact
+  tile (IUCN-status multiplier — a MODELLING ASSUMPTION).
 - `out/` is gitignored and was once wiped/moved externally — renders are
   reproducible (fixed seed) but cost shared Reactor capacity to redo.
 - Seed species JSONs are marked `curated_seed (DEPRECATED)` until the first

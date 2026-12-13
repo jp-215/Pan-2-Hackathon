@@ -1,0 +1,45 @@
+{
+  "id": "amur-leopard",
+  "name": "Amur leopard",
+  "animal_noun": "Amur leopard",
+  "visitor_noun": "hiker",
+  "legal_status": [
+    "IUCN Red List: critically endangered (per IFAW, https://www.ifaw.org/animals/amur-leopard)"
+  ],
+  "scene_description": "A snow-dusted clearing in a coniferous-deciduous forest of the Russian Far East, where bare oak and birch trunks mix with dark firs on a low ridge above a frozen stream.",
+  "animal_appearance": "A long-legged, heavy-pawed leopard with thick pale cream-gold winter fur up to seven centimetres deep, ringed by widely spaced black rosettes unique to the individual, with a long low-slung tail and pale green eyes.",
+  "pup_appearance": "Two small, fluffy cubs with densely spotted, slightly darker woolly coats and oversized paws, staying close to the mother's flank and half-hidden among the rocks and roots.",
+  "behavior_visuals": {
+    "resting": "The leopard lies stretched along a low horizontal branch or in a sunlit snow hollow, forepaws crossed, tail hanging and twitching slowly, eyes half-closed.",
+    "alert": "It lifts its head and fixes a direct stare toward the hiker, ears rotating forward, body going completely still with only the tail tip flicking.",
+    "moving_away": "It rises, drops smoothly from the branch into the snow and walks off at an unhurried angle, shoulder blades rolling, pausing once to look back over its shoulder.",
+    "fleeing": "It bursts into a low bounding run, snow spraying from its wide paws, tail streaming behind as it weaves between trunks and disappears into dense cover.",
+    "defensive": "It crouches low with ears flattened back, lips peeled into a snarl showing canines, forequarters tensed and one paw lifted, making a short stiff-legged rush before halting.",
+    "left_scene": "An empty snow hollow with a pressed oval melt-mark and a line of broad pugmarks leading away between the trees."
+  },
+  "retreat_destination": "the dense conifer thicket on the ridge above the stream",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 45.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.6,
+    "fleeing": 12.0
+  },
+  "lighting": "Low winter afternoon sun slants through bare branches, throwing long blue shadows across crusted snow.",
+  "init_frame": "A wide frame across the snowy clearing: the Amur leopard rests on a fallen trunk in the mid-ground while a hiker in a red jacket stands far off at the edge of the trees.",
+  "fallback_scene": "The hiker crouches motionless far across the clearing with binoculars raised, while the leopard grooms a forepaw in the slanting light, entirely undisturbed.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/amur-leopard"
+    ],
+    "retrieved": "2026-12-13T21:20:57Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

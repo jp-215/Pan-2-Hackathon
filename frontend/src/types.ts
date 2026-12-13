@@ -15,6 +15,9 @@ export interface SpeciesMeta {
   mother_pup_rule?: ViewingRule | null;
   scene_description: string;
   provenance?: { method: string; retrieved?: string | null } | null;
+  /** "curated" = sourced viewing rules; "ifaw" = scraped animal, profile
+   * generated on first run with an assumption-default viewing rule. */
+  origin?: "curated" | "ifaw";
 }
 
 export interface BranchInfo {
@@ -120,6 +123,7 @@ export interface PlannedScenario {
   plan: { t: number; action: string; params?: Record<string, number> }[];
   has_dog: boolean;
   has_pup: boolean;
+  group_size?: number;
   summary: string;
 }
 
@@ -137,3 +141,61 @@ export interface RunRecordOut {
 }
 
 export type RenderMode = "dry" | "pan2" | "mock" | "space";
+
+/** IFAW animal intelligence (application_layer/models/intelligence.py). */
+
+export interface AnimalSection {
+  heading?: string | null;
+  text: string;
+}
+
+export interface AnimalSummary {
+  slug: string;
+  name: string;
+  url: string;
+  iucn_status?: string | null;
+  endangered?: boolean | null;
+  retrieved?: string | null;
+}
+
+export interface KeyFact {
+  kind: "population" | "lifespan" | "size" | "speed";
+  text: string;
+}
+
+export interface AnimalIntel extends AnimalSummary {
+  source?: string | null;
+  status_quote?: string | null;
+  behavior: AnimalSection[];
+  characteristics: AnimalSection[];
+  key_facts: KeyFact[];
+}
+
+export interface DebriefOut {
+  job_id: string;
+  text: string;
+  sources: string[];
+}
+
+export interface PreviewStatus {
+  species_id: string;
+  status: "none" | "running" | "ready" | "error";
+  video?: string | null;
+  renderer?: string | null;
+  error?: string | null;
+}
+
+export interface AnimalListResponse {
+  animals: AnimalSummary[];
+  total: number;
+  endangered_total: number;
+  data_source: string;
+}
+
+export interface SpeciesIntelResponse {
+  species_id: string;
+  ifaw_slug?: string | null;
+  match_note?: string | null;
+  intel?: AnimalIntel | null;
+  data_source: string;
+}

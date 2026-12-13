@@ -1,0 +1,45 @@
+{
+  "id": "chimpanzees",
+  "name": "Chimpanzee",
+  "animal_noun": "chimpanzee",
+  "visitor_noun": "trekking tourist",
+  "legal_status": [
+    "IUCN Red List: endangered (per IFAW, https://www.ifaw.org/animals/chimpanzees)"
+  ],
+  "scene_description": "A sun-dappled clearing at the edge of a West African tropical rainforest, where fig trees and tangled lianas rise above a forest floor of leaf litter, buttress roots, and low ferns.",
+  "animal_appearance": "A heavily built adult chimpanzee roughly four and a half feet tall, coated in coarse dark brown-black hair with a short white beard on its chin, a black face, hands and feet, long arms, short legs, and a slightly balding forehead flecked with grey.",
+  "pup_appearance": "A small infant chimpanzee with sparse fluffy black hair, a pale pinkish-white face and oversized ears, clinging to its mother's belly or riding jockey-style on her back.",
+  "behavior_visuals": {
+    "resting": "The chimpanzee sits on the leaf litter in a patch of shade, knuckles loosely planted, slowly picking through a split fig and occasionally grooming the hair on its forearm with pursed lips.",
+    "alert": "It stops chewing mid-bite, lifts its head and stares directly toward the people, lips compressed into a flat line, body going still with shoulders tensed and one hand frozen on the fruit.",
+    "moving_away": "It drops the fruit, turns side-on and knuckle-walks unhurriedly across the clearing, pausing once to glance back over its shoulder before continuing toward the undergrowth.",
+    "fleeing": "It bolts in a fast four-legged gallop, leaf litter flying, then hauls itself hand-over-hand up a trunk and swings off through the canopy, branches thrashing and leaves raining down.",
+    "defensive": "It rises upright with hair bristling to twice its apparent bulk, mouth open in a wide grimace, arms swinging as it stamps, slaps the ground and drags a branch in a short bluff charge before veering off.",
+    "left_scene": "The empty clearing shows only crushed leaf litter, a half-eaten fig lying in the shade, and a few branches still swaying in the canopy above."
+  },
+  "retreat_destination": "the dense forest undergrowth and the fig tree canopy beyond it",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 30.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.2,
+    "fleeing": 5.5
+  },
+  "lighting": "Hot equatorial midday light filtering through the canopy in shifting shafts, dappling the forest floor with bright patches and deep shade.",
+  "init_frame": "A wide frame of the forest clearing with the adult chimpanzee seated in the mid-ground among buttress roots, feeding calmly; far back along a muddy trail, a single trekking tourist stands small between the trees.",
+  "fallback_scene": "The tourist stays at the trail's edge, crouched quietly with a camera lowered, while the chimpanzee continues feeding and grooming in the dappled shade, unbothered and unhurried.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/chimpanzees"
+    ],
+    "retrieved": "2026-12-13T22:47:23Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

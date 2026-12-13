@@ -12,7 +12,8 @@ from .pan2_client import MockPan2Client, Pan2Client, SpacePan2Client
 from .prompts import build_captions
 from .scenarios import preset_plan
 from .sim import run_sim
-from .species import SpeciesProfile, load_species
+from .species import SpeciesProfile
+from .species_gen import ensure_species
 
 from .config import OUT_DIR, PROJECT_ROOT
 
@@ -51,7 +52,8 @@ def simulate_branch(species: SpeciesProfile, branch: Optional[str] = None,
     ({plan, has_pup, has_dog})."""
     sc = scenario if scenario is not None else preset_plan(branch, species)
     result = run_sim(species, sc["plan"], has_pup=sc.get("has_pup", False),
-                     has_dog=sc.get("has_dog", False), seed=seed)
+                     has_dog=sc.get("has_dog", False),
+                     group_size=int(sc.get("group_size") or 0), seed=seed)
     result["branch"] = branch or "custom"
     return result
 
@@ -69,7 +71,7 @@ def run_branch(
 ) -> dict:
     """Full pipeline for one branch. Writes artifacts under
     out/<species>/<branch>/ and returns a summary dict."""
-    species = load_species(species_id)
+    species = ensure_species(species_id)
     result = simulate_branch(species, branch, scenario, seed)
     captions = build_captions(result, species)
 

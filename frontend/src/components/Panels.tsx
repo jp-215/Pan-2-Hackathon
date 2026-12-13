@@ -1,4 +1,4 @@
-import type { Catalog, RunRecordOut, SimResult, SpeciesMeta } from "../types";
+import type { Catalog, RunRecordOut, RunSummary, SimResult, SpeciesMeta } from "../types";
 
 export function EnforcementPanel({ result }: { result: SimResult }) {
   const e = result.enforcement;
@@ -118,6 +118,85 @@ export function SourcesPanel({ species, catalog }: { species: SpeciesMeta; catal
           </div>
         ))}
       </details>
+    </div>
+  );
+}
+
+// Rarity weighting (MODELLING ASSUMPTION): the same disturbance counts for more
+// when few individuals remain. Multiplier on the IUCN status shown in the dashboard.
+const RARITY_MULT: Record<string, number> = {
+  "critically endangered": 2.0,
+  "extinct in the wild": 2.0,
+  endangered: 1.75,
+  vulnerable: 1.5,
+  "near threatened": 1.25,
+};
+
+export function KpiRow({
+  result,
+  summary,
+  iucnStatus,
+}: {
+  result: SimResult;
+  summary: RunSummary;
+  iucnStatus?: string | null;
+}) {
+  const e = result.enforcement;
+  const peakStress = Math.max(...result.timeline.map((r) => r.stress));
+  const scored = summary.monitor.filter((m) => m.status !== "unscored");
+  const verified = scored.filter((m) => m.status === "verified").length;
+  const buffer = e.rule_applied.min_distance_m;
+  const kpis: { label: string; value: string; tone: "ok" | "warn" | "bad" }[] = [
+    {
+      label: `closest approach (buffer ${buffer} m)`,
+      value: `${e.closest_approach_m} m`,
+      tone: e.closest_approach_m >= buffer ? "ok" : e.closest_approach_m >= buffer / 2 ? "warn" : "bad",
+    },
+    {
+      label: "time inside buffer",
+      value: `${e.seconds_inside_buffer}s`,
+      tone: e.seconds_inside_buffer === 0 ? "ok" : e.seconds_inside_buffer < 10 ? "warn" : "bad",
+    },
+    {
+      label: "peak animal stress",
+      value: `${Math.round(peakStress * 100)}%`,
+      tone: peakStress < 0.34 ? "ok" : peakStress < 0.67 ? "warn" : "bad",
+    },
+    {
+      label: "disturbance score",
+      value: `${result.ecology.disturbance_score}`,
+      tone: result.ecology.disturbance_score < 0.34 ? "ok" : result.ecology.disturbance_score < 0.67 ? "warn" : "bad",
+    },
+    {
+      label: "potential outcome",
+      value: e.severity === "none" ? "no action" : e.severity.replace("_", " "),
+      tone: e.severity === "none" ? "ok" : e.severity === "education" ? "warn" : "bad",
+    },
+    ...(scored.length
+      ? [{
+          label: "video verified vs sim",
+          value: `${verified}/${scored.length}`,
+          tone: (verified === scored.length ? "ok" : verified > 0 ? "warn" : "bad") as "ok" | "warn" | "bad",
+        }]
+      : []),
+  ];
+  const mult = iucnStatus ? RARITY_MULT[iucnStatus] : undefined;
+  if (mult) {
+    const weighted = result.ecology.disturbance_score * mult;
+    kpis.push({
+      label: `rarity-weighted impact (${iucnStatus} ×${mult})`,
+      value: weighted.toFixed(2),
+      tone: weighted < 0.34 ? "ok" : weighted < 1.0 ? "warn" : "bad",
+    });
+  }
+  return (
+    <div className="kpi-row">
+      {kpis.map((k) => (
+        <div key={k.label} className={`kpi kpi-${k.tone}`}>
+          <div className="kpi-value">{k.value}</div>
+          <div className="kpi-label">{k.label}</div>
+        </div>
+      ))}
     </div>
   );
 }

@@ -1,0 +1,903 @@
+{
+  "source": "https://www.ifaw.org/animals",
+  "method": "apify_website_content_crawler + claude status extraction",
+  "retrieved": "2026-12-13T21:00:36Z",
+  "animals": [
+    {
+      "name": "Adélie penguin",
+      "slug": "adelie-penguins",
+      "url": "https://www.ifaw.org/animals/adelie-penguins",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Although Adélie penguins are not classified as endangered by the IUCN—they are considered least concern—they still face threats that will almost definitely affect their population in the future."
+    },
+    {
+      "name": "African savannah elephant",
+      "slug": "african-bush-elephant",
+      "url": "https://www.ifaw.org/animals/african-bush-elephant",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "According to the [IUCN](https://www.iucnredlist.org/species/181008073/223031019), African savannah elephants are classed as an endangered species."
+    },
+    {
+      "name": "African forest elephant",
+      "slug": "african-forest-elephants",
+      "url": "https://www.ifaw.org/animals/african-forest-elephants",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "African wild dog",
+      "slug": "african-wild-dogs",
+      "url": "https://www.ifaw.org/animals/african-wild-dogs",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "African wild dogs are listed as endangered on the [IUCN Red List](https://www.iucnredlist.org/species/12436/166502262) and have been since 1990."
+    },
+    {
+      "name": "Amur leopard",
+      "slug": "amur-leopard",
+      "url": "https://www.ifaw.org/animals/amur-leopard",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Despite these improvements, however, they are still considered critically endangered by the IUCN and face threats such as habitat loss, poaching, and inbreeding."
+    },
+    {
+      "name": "Anteater",
+      "slug": "anteaters",
+      "url": "https://www.ifaw.org/animals/anteaters",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Antelope",
+      "slug": "antelopes",
+      "url": "https://www.ifaw.org/animals/antelopes",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Ape",
+      "slug": "apes",
+      "url": "https://www.ifaw.org/animals/apes",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Arctic fox",
+      "slug": "arctic-foxes",
+      "url": "https://www.ifaw.org/animals/arctic-foxes",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Arctic foxes have been listed as Least Concern (LC) on the IUCN Red List since they were [first assessed in 1996](https://www.iucnredlist.org/species/899/57549321#geographic-range)."
+    },
+    {
+      "name": "Arctic wolf",
+      "slug": "arctic-wolf",
+      "url": "https://www.ifaw.org/animals/arctic-wolf",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Asian elephant",
+      "slug": "asian-elephants",
+      "url": "https://www.ifaw.org/animals/asian-elephants",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "The conservation status of Asian elephants is endangered, according to the [IUCN Red List of Threatened Species](https://www.iucnredlist.org/species/7140/45818198)."
+    },
+    {
+      "name": "Australian leaf-tailed gecko",
+      "slug": "australian-leaf-tailed-geckos",
+      "url": "https://www.ifaw.org/animals/australian-leaf-tailed-geckos",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Bat",
+      "slug": "bats",
+      "url": "https://www.ifaw.org/animals/bats",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Beluga whale",
+      "slug": "belugas",
+      "url": "https://www.ifaw.org/animals/belugas",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Beluga whales were considered vulnerable by the IUCN in 1996, changed to near threatened in 2008, and changed again to [least concern in 2017](https://www.iucnredlist.org/species/6335/50352346)."
+    },
+    {
+      "name": "Big cat",
+      "slug": "big-cats",
+      "url": "https://www.ifaw.org/animals/big-cats",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Bird of prey",
+      "slug": "birds-of-prey",
+      "url": "https://www.ifaw.org/animals/birds-of-prey",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Bison",
+      "slug": "bisons",
+      "url": "https://www.ifaw.org/animals/bisons",
+      "iucn_status": "near threatened",
+      "endangered": false,
+      "quote": "According to the IUCN Red List, American bison are [near threatened](https://www.iucnredlist.org/species/2815/123789863)."
+    },
+    {
+      "name": "Black bear",
+      "slug": "black-bears",
+      "url": "https://www.ifaw.org/animals/black-bears",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Black bears are listed as ‘least concern’ on the IUCN Red List of Threatened Species, and their population is currently on the rise."
+    },
+    {
+      "name": "Black rhino",
+      "slug": "black-rhinos",
+      "url": "https://www.ifaw.org/animals/black-rhinos",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Black rhinos have been listed as critically endangered [by the IUCN since 1996](https://www.iucnredlist.org/species/6557/152728945)."
+    },
+    {
+      "name": "Blue whale",
+      "slug": "blue-whales",
+      "url": "https://www.ifaw.org/animals/blue-whales",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "Sadly, blue whales face many threats, making them an endangered species."
+    },
+    {
+      "name": "Bonobo",
+      "slug": "bonobos",
+      "url": "https://www.ifaw.org/animals/bonobos",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "Bonobos are listed as endangered on the [IUCN Red List](https://www.iucnredlist.org/species/15932/102331567) and have been since 1996."
+    },
+    {
+      "name": "Bornean orangutan",
+      "slug": "bornean-orangutans",
+      "url": "https://www.ifaw.org/animals/bornean-orangutans",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Since 2016, Bornean orangutans have been classified as [critically endangered](https://www.iucnredlist.org/species/17975/123809220) with a decreasing population trend, which doesn’t bode well for the survival of the species."
+    },
+    {
+      "name": "Borneo elephant",
+      "slug": "borneo-elephants",
+      "url": "https://www.ifaw.org/animals/borneo-elephants",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Bottlenose dolphin",
+      "slug": "bottlenose-dolphins",
+      "url": "https://www.ifaw.org/animals/bottlenose-dolphins",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Common bottlenose dolphins are not endangered and are classed as least concern on the [IUCN Red List](https://www.iucnredlist.org/species/22563/156932432)."
+    },
+    {
+      "name": "Bowhead whale",
+      "slug": "bowhead-whales",
+      "url": "https://www.ifaw.org/animals/bowhead-whales",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Its conservation status is listed on the [IUCN Red List](https://www.iucnredlist.org/species/2467/50347659) as ‘least concern’ overall, though some subpopulations in specific regions (such as near Greenland) are endangered."
+    },
+    {
+      "name": "Brown bear",
+      "slug": "brown-bears",
+      "url": "https://www.ifaw.org/animals/brown-bears",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "They were last assessed by the International Union of the Conservation of Nature (IUCN) in 2016 and were classified as a species of [least concern](https://www.iucnredlist.org/species/41688/121229971)."
+    },
+    {
+      "name": "Buffalo",
+      "slug": "buffalo",
+      "url": "https://www.ifaw.org/animals/buffalo",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Bull shark",
+      "slug": "bull-sharks",
+      "url": "https://www.ifaw.org/animals/bull-sharks",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "According to the [IUCN Red List](https://www.iucnredlist.org/species/39372/2910670#assessment-information), bull sharks have been classed as [vulnerable](https://www.iucnredlist.org/species/39372/2910670#assessment-information) since 2020, and their population is decreasing."
+    },
+    {
+      "name": "Caribou",
+      "slug": "caribou",
+      "url": "https://www.ifaw.org/animals/caribou",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Domestic cat",
+      "slug": "cats",
+      "url": "https://www.ifaw.org/animals/cats",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Cheetah",
+      "slug": "cheetahs",
+      "url": "https://www.ifaw.org/animals/cheetahs",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "According to the [IUCN Red List of Threatened Species](https://www.iucnredlist.org/species/219/124366642), cheetahs are in the “vulnerable” category and are at risk of extinction in the wild."
+    },
+    {
+      "name": "Chimpanzee",
+      "slug": "chimpanzees",
+      "url": "https://www.ifaw.org/animals/chimpanzees",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "Unfortunately, chimpanzees are classified by [the IUCN Red List of Threatened Species](https://www.iucnredlist.org/species/15933/129038584) as endangered."
+    },
+    {
+      "name": "Continental tiger",
+      "slug": "continental-tigers",
+      "url": "https://www.ifaw.org/animals/continental-tigers",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Coral",
+      "slug": "coral",
+      "url": "https://www.ifaw.org/animals/coral",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Coyote",
+      "slug": "coyotes",
+      "url": "https://www.ifaw.org/animals/coyotes",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "They’re classified as [least concern](https://www.iucnredlist.org/species/3745/163508579#assessment-information) with increasing populations."
+    },
+    {
+      "name": "Desert tortoise",
+      "slug": "desert-tortoises",
+      "url": "https://www.ifaw.org/animals/desert-tortoises",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Yes, according to the International Union for Conservation of Nature (IUCN), Agassiz’s desert tortoises are [critically endangered](https://www.iucnredlist.org/species/97246272/3150871)."
+    },
+    {
+      "name": "Dog",
+      "slug": "dogs",
+      "url": "https://www.ifaw.org/animals/dogs",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Dolphin",
+      "slug": "dolphins",
+      "url": "https://www.ifaw.org/animals/dolphins",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Dugong",
+      "slug": "dugongs",
+      "url": "https://www.ifaw.org/animals/dugongs",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "Dugongs are listed as [vulnerable](https://www.iucnredlist.org/species/6909/160756767) on the IUCN Red List and have been considered so since 1982."
+    },
+    {
+      "name": "Eastern gorilla",
+      "slug": "eastern-gorillas",
+      "url": "https://www.ifaw.org/animals/eastern-gorillas",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "The IUCN Red List classifies eastern gorillas as [critically endangered](https://www.iucnredlist.org/species/39994/115576640), with [2,600](https://www.iucnredlist.org/species/39994/115576640) mature individuals left in the wild."
+    },
+    {
+      "name": "Fennec fox",
+      "slug": "fennec-foxes",
+      "url": "https://www.ifaw.org/animals/fennec-foxes",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Fennec foxes are listed as least concern by the IUCN and have a stable population."
+    },
+    {
+      "name": "Fin whale",
+      "slug": "fin-whales",
+      "url": "https://www.ifaw.org/animals/fin-whales",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "The fin whale is listed as vulnerable on the IUCN Red List."
+    },
+    {
+      "name": "Galápagos giant tortoise",
+      "slug": "galapagos-giant-tortoises",
+      "url": "https://www.ifaw.org/animals/galapagos-giant-tortoises",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Giant panda",
+      "slug": "giant-pandas",
+      "url": "https://www.ifaw.org/animals/giant-pandas",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "Living proof that threatened animals can be saved, giant pandas were listed as endangered until 2016, when they were reclassified as vulnerable on the IUCN Red List."
+    },
+    {
+      "name": "Gibbon",
+      "slug": "gibbons",
+      "url": "https://www.ifaw.org/animals/gibbons",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": "According to the International Union for Conservation of Nature (IUCN), gibbons’ status ranges from vulnerable to critically endangered, depending on the species—but most species are endangered or critically endangered."
+    },
+    {
+      "name": "Giraffe",
+      "slug": "giraffes",
+      "url": "https://www.ifaw.org/animals/giraffes",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Glass frog",
+      "slug": "glass-frogs",
+      "url": "https://www.ifaw.org/animals/glass-frogs",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Golden toad",
+      "slug": "golden-toads",
+      "url": "https://www.ifaw.org/animals/golden-toads",
+      "iucn_status": "extinct",
+      "endangered": false,
+      "quote": "Its last recorded sighting was in 1989, and the species was officially listed as extinct in 2004."
+    },
+    {
+      "name": "Gorilla",
+      "slug": "gorillas",
+      "url": "https://www.ifaw.org/animals/gorillas",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Unfortunately, both the eastern and western gorillas are classified as critically endangered by the IUCN."
+    },
+    {
+      "name": "Grant’s gazelle",
+      "slug": "grant-gazelles",
+      "url": "https://www.ifaw.org/animals/grant-gazelles",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "While the IUCN classes Grant’s gazelles as least concern, they do have a declining population."
+    },
+    {
+      "name": "Gray whale",
+      "slug": "gray-whales",
+      "url": "https://www.ifaw.org/animals/gray-whales",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "The International Union of the Conservation of Nature (IUCN) last assessed the status of gray whales in 2017 and classified them as a species of least concern."
+    },
+    {
+      "name": "Great white shark",
+      "slug": "great-white-sharks",
+      "url": "https://www.ifaw.org/animals/great-white-sharks",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Green sea turtle",
+      "slug": "green-turtles",
+      "url": "https://www.ifaw.org/animals/green-turtles",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "The IUCN Red List has classified them as endangered since 1982."
+    },
+    {
+      "name": "Grey parrot",
+      "slug": "grey-parrots",
+      "url": "https://www.ifaw.org/animals/grey-parrots",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "Grey parrots have been classed as endangered by the IUCN since 2016, as researchers have found that they are experiencing drastic population declines."
+    },
+    {
+      "name": "Hippopotamus",
+      "slug": "hippopotamuses",
+      "url": "https://www.ifaw.org/animals/hippopotamuses",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "The common hippopotamus has been listed as vulnerable on the IUCN Red List since 2006, meaning it is not endangered."
+    },
+    {
+      "name": "Honey badger",
+      "slug": "honey-badgers",
+      "url": "https://www.ifaw.org/animals/honey-badgers",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "The IUCN classified them as least concern in 2015, but their population is decreasing."
+    },
+    {
+      "name": "Hyena",
+      "slug": "hyenas",
+      "url": "https://www.ifaw.org/animals/hyenas",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Impala",
+      "slug": "impalas",
+      "url": "https://www.ifaw.org/animals/impalas",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Impalas are classed by the International Union for Conservation of Nature (IUCN) as least concern, with a stable population of around two million."
+    },
+    {
+      "name": "Indian elephant",
+      "slug": "indian-elephants",
+      "url": "https://www.ifaw.org/animals/indian-elephants",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "The IUCN Red List has listed Indian elephants as endangered since 1986 because their population and the quality of their habitat are in decline."
+    },
+    {
+      "name": "Indian rhinoceros",
+      "slug": "indian-rhinos",
+      "url": "https://www.ifaw.org/animals/indian-rhinos",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "However, thanks to conservation efforts during the 21st century, the IUCN changed their status to vulnerable in 2008, and it stayed there in 2018."
+    },
+    {
+      "name": "Indus river dolphin",
+      "slug": "indus-river-dolphins",
+      "url": "https://www.ifaw.org/animals/indus-river-dolphins",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "They are an endangered species."
+    },
+    {
+      "name": "Jaguar",
+      "slug": "jaguars",
+      "url": "https://www.ifaw.org/animals/jaguars",
+      "iucn_status": "near threatened",
+      "endangered": false,
+      "quote": "Jaguars are considered near threatened by the IUCN."
+    },
+    {
+      "name": "Javan leaf monkey",
+      "slug": "javan-leaf-monkeys",
+      "url": "https://www.ifaw.org/animals/javan-leaf-monkeys",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "The Javan leaf monkey was most recently assessed by the IUCN in March 2022 and is listed as [vulnerable](https://www.iucnredlist.org/species/210369485/210370097#:~:text=2%2C300%20mature%20individuals%20)."
+    },
+    {
+      "name": "Javan rhino",
+      "slug": "javan-rhinos",
+      "url": "https://www.ifaw.org/animals/javan-rhinos",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "The low reproduction rate of Javan rhinos makes the process of increasing their small population slow and difficult, so it’s likely that the species will remain critically endangered for some years to come."
+    },
+    {
+      "name": "Koala",
+      "slug": "koalas",
+      "url": "https://www.ifaw.org/animals/koalas",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "The IUCN Red List classifies it as a [vulnerable](https://www.iucnredlist.org/species/16892/166496779) species, only one classification above endangered."
+    },
+    {
+      "name": "Leatherback turtle",
+      "slug": "leatherback-turtles",
+      "url": "https://www.ifaw.org/animals/leatherback-turtles",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "Leatherback turtles are classified as [vulnerable](https://www.iucnredlist.org/species/6494/43526147) by the IUCN."
+    },
+    {
+      "name": "Leopard",
+      "slug": "leopards",
+      "url": "https://www.ifaw.org/animals/leopards",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "As a species, leopards are classed as [vulnerable](https://www.iucnredlist.org/species/15954/254576956) by the IUCN, with a declining population."
+    },
+    {
+      "name": "Lion",
+      "slug": "lions",
+      "url": "https://www.ifaw.org/animals/lions",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "Lions have been classified by the IUCN as [vulnerable](https://www.iucnredlist.org/species/15951/115130419) since 1996."
+    },
+    {
+      "name": "Lynx",
+      "slug": "lynx",
+      "url": "https://www.ifaw.org/animals/lynx",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Mountain gorilla",
+      "slug": "mountain-gorillas",
+      "url": "https://www.ifaw.org/animals/mountain-gorillas",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "Yes, mountain gorillas are classified as endangered by the International Union of the Conservation of Nature (IUCN)."
+    },
+    {
+      "name": "Narwhal",
+      "slug": "narwhals",
+      "url": "https://www.ifaw.org/animals/narwhals",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "They are listed as [Least Concern](https://www.iucnredlist.org/species/13704/50367651#population) (LC) on the IUCN Red List, with numbers estimated at around [123,000](https://www.iucnredlist.org/species/13704/50367651#population) mature individuals."
+    },
+    {
+      "name": "North Atlantic right whale",
+      "slug": "north-atlantic-right-whale",
+      "url": "https://www.ifaw.org/animals/north-atlantic-right-whale",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "It was added to the [IUCN Red List of Threatened Species](https://www.iucnredlist.org/species/41712/178589687) in 2020 and is currently listed as “critically endangered”."
+    },
+    {
+      "name": "Ocelot",
+      "slug": "ocelots",
+      "url": "https://www.ifaw.org/animals/ocelots",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Orangutan",
+      "slug": "orangutans",
+      "url": "https://www.ifaw.org/animals/orangutans",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Unfortunately, all three species of orangutans are classified as critically endangered by the [International Union for Conservation of Nature (IUCN)](https://www.iucnredlist.org/search?query=orangutan&searchType=species)."
+    },
+    {
+      "name": "Ostrich",
+      "slug": "ostriches",
+      "url": "https://www.ifaw.org/animals/ostriches",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "The common ostrich is listed as least concern on the IUCN Red List, meaning it’s not endangered or considered close to becoming endangered in the near future."
+    },
+    {
+      "name": "Pangolin",
+      "slug": "pangolins",
+      "url": "https://www.ifaw.org/animals/pangolins",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Penguin",
+      "slug": "penguins",
+      "url": "https://www.ifaw.org/animals/penguins",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Poison dart frog",
+      "slug": "poison-dart-frogs",
+      "url": "https://www.ifaw.org/animals/poison-dart-frogs",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Polar bear",
+      "slug": "polar-bears",
+      "url": "https://www.ifaw.org/animals/polar-bears",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Prairie dog",
+      "slug": "prairie-dogs",
+      "url": "https://www.ifaw.org/animals/prairie-dogs",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Red panda",
+      "slug": "red-pandas",
+      "url": "https://www.ifaw.org/animals/red-pandas",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "Red pandas are classified as endangered by the IUCN."
+    },
+    {
+      "name": "Rhino",
+      "slug": "rhinos",
+      "url": "https://www.ifaw.org/animals/rhinos",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Sea lion",
+      "slug": "sea-lions",
+      "url": "https://www.ifaw.org/animals/sea-lions",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Sea otter",
+      "slug": "sea-otters",
+      "url": "https://www.ifaw.org/animals/sea-otters",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "The IUCN classes sea otters as [endangered](https://www.iucnredlist.org/species/7750/219377647) with a decreasing population."
+    },
+    {
+      "name": "Sea turtle",
+      "slug": "sea-turtles",
+      "url": "https://www.ifaw.org/animals/sea-turtles",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Seahorse",
+      "slug": "seahorses",
+      "url": "https://www.ifaw.org/animals/seahorses",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Seal",
+      "slug": "seals",
+      "url": "https://www.ifaw.org/animals/seals",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Serval cat",
+      "slug": "serval-cats",
+      "url": "https://www.ifaw.org/animals/serval-cats",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Serval cats are classed as [least concern](https://www.iucnredlist.org/species/11638/156536762) on the IUCN Red List, with stable populations across Africa."
+    },
+    {
+      "name": "Shark",
+      "slug": "sharks",
+      "url": "https://www.ifaw.org/animals/sharks",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Sloth",
+      "slug": "sloths",
+      "url": "https://www.ifaw.org/animals/sloths",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Slow loris",
+      "slug": "slow-lorises",
+      "url": "https://www.ifaw.org/animals/slow-lorises",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Snow leopard",
+      "slug": "snow-leopards",
+      "url": "https://www.ifaw.org/animals/snow-leopards",
+      "iucn_status": "vulnerable",
+      "endangered": false,
+      "quote": "The snow leopard is classified as vulnerable by the IUCN because their global population is estimated to be above [2,500 but below 10,000](https://www.iucnredlist.org/species/22732/50664030) mature individuals."
+    },
+    {
+      "name": "Spider monkey",
+      "slug": "spider-monkeys",
+      "url": "https://www.ifaw.org/animals/spider-monkeys",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "Sadly, [all true spider monkeys are endangered](https://www.iucnredlist.org/search?query=ateles&searchType=species)."
+    },
+    {
+      "name": "Sumatran rhino",
+      "slug": "sumatran-rhinos",
+      "url": "https://www.ifaw.org/animals/sumatran-rhinos",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Yes, Sumatran rhinos are critically endangered."
+    },
+    {
+      "name": "Sumatran tiger",
+      "slug": "sumatran-tigers",
+      "url": "https://www.ifaw.org/animals/sumatran-tigers",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Swan",
+      "slug": "swans",
+      "url": "https://www.ifaw.org/animals/swans",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "All species of swans are [categorized as least concern](https://www.iucnredlist.org/) by the IUCN and have either stable or increasing populations."
+    },
+    {
+      "name": "Thomson's gazelle",
+      "slug": "thomsons-gazelle",
+      "url": "https://www.ifaw.org/animals/thomsons-gazelle",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Thomson’s gazelles have been classed as least concern by the [IUCN](https://www.iucnredlist.org/species/8982/172360006) since the species was last evaluated in 2018."
+    },
+    {
+      "name": "Tibetan antelope",
+      "slug": "tibetan-antelopes",
+      "url": "https://www.ifaw.org/animals/tibetan-antelopes",
+      "iucn_status": "near threatened",
+      "endangered": false,
+      "quote": "Today, Tibetan antelopes are classed as near threatened, an upgrade from their previous endangered status."
+    },
+    {
+      "name": "Tiger",
+      "slug": "tigers",
+      "url": "https://www.ifaw.org/animals/tigers",
+      "iucn_status": "endangered",
+      "endangered": true,
+      "quote": "The [IUCN Red List of Threatened Species](https://www.iucnredlist.org/species/15955/214862019) lists tigers as “endangered.” This means tigers face a very high risk of extinction in the wild."
+    },
+    {
+      "name": "Tortoise",
+      "slug": "tortoises",
+      "url": "https://www.ifaw.org/animals/tortoises",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Tree kangaroo",
+      "slug": "tree-kangaroos",
+      "url": "https://www.ifaw.org/animals/tree-kangaroos",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Vaquita",
+      "slug": "vaquitas",
+      "url": "https://www.ifaw.org/animals/vaquitas",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Yes, according to the [ICUN Red List](https://www.iucnredlist.org/species/17028/214541137), vaquitas are critically endangered, which is only one step above being extinct in the wild."
+    },
+    {
+      "name": "Warthog",
+      "slug": "warthogs",
+      "url": "https://www.ifaw.org/animals/warthogs",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Both warthog species are currently [listed as least concern](https://www.iucnredlist.org/species/41768/109669842) on the IUCN Red List."
+    },
+    {
+      "name": "Western lowland gorilla",
+      "slug": "western-lowland-gorillas",
+      "url": "https://www.ifaw.org/animals/western-lowland-gorillas",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "Western lowland gorillas are considered [critically endangered](https://www.iucnredlist.org/species/9406/136251508) by the IUCN."
+    },
+    {
+      "name": "Whale shark",
+      "slug": "whale-sharks",
+      "url": "https://www.ifaw.org/animals/whale-sharks",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Whale",
+      "slug": "whales",
+      "url": "https://www.ifaw.org/animals/whales",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "White rhino",
+      "slug": "white-rhinos",
+      "url": "https://www.ifaw.org/animals/white-rhinos",
+      "iucn_status": "near threatened",
+      "endangered": false,
+      "quote": "On the IUCN Red List, the white rhino is classified as [near threatened](https://www.iucnredlist.org/species/4185/45813880)."
+    },
+    {
+      "name": "White tiger",
+      "slug": "white-tigers",
+      "url": "https://www.ifaw.org/animals/white-tigers",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    },
+    {
+      "name": "Wild hamster",
+      "slug": "wild-hamsters",
+      "url": "https://www.ifaw.org/animals/wild-hamsters",
+      "iucn_status": "critically endangered",
+      "endangered": true,
+      "quote": "The common hamster (_Cricetus cricetus_) has been listed as [critically endangered](https://www.iucnredlist.org/species/5529/111875852#population) on the IUCN Red List since 2019."
+    },
+    {
+      "name": "Wildebeest",
+      "slug": "wildebeests",
+      "url": "https://www.ifaw.org/animals/wildebeests",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "Thankfully, both the [common wildebeest](https://www.iucnredlist.org/species/5229/163322525) and [black wildebeest](https://www.iucnredlist.org/species/5228/50184962) species are classified as least concern by the IUCN Red List."
+    },
+    {
+      "name": "Wolf",
+      "slug": "wolves",
+      "url": "https://www.ifaw.org/animals/wolves",
+      "iucn_status": "least concern",
+      "endangered": false,
+      "quote": "They were reclassified as [least concern](https://www.iucnredlist.org/species/3746/247624660#assessment-information) in 2004."
+    },
+    {
+      "name": "Zebra",
+      "slug": "zebras",
+      "url": "https://www.ifaw.org/animals/zebras",
+      "iucn_status": null,
+      "endangered": null,
+      "quote": null
+    }
+  ]
+}

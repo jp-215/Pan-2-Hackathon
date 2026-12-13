@@ -1,0 +1,45 @@
+{
+  "id": "bornean-orangutans",
+  "name": "Bornean orangutan",
+  "animal_noun": "orangutan",
+  "visitor_noun": "trekker",
+  "legal_status": [
+    "IUCN Red List: critically endangered (per IFAW, https://www.ifaw.org/animals/bornean-orangutans)"
+  ],
+  "scene_description": "A humid lowland Bornean rainforest of tall dipterocarps and tangled lianas, with a leaf-littered forest floor and a river of mist drifting between the buttressed trunks.",
+  "animal_appearance": "A heavy-bodied adult orangutan with a shaggy red-orange coat covering almost its entire body, a bare dark face, ears, palms and soles, and very long arms roughly half again the length of its legs, hooked over a branch in the mid-canopy.",
+  "pup_appearance": "A single small infant with sparse ginger fluff standing out around its pale bare face, clinging to its mother's flank and long arm hair as she climbs.",
+  "behavior_visuals": {
+    "resting": "Wedged in a fork of branches or a leafy day nest, slowly reaching out to pull fig-laden twigs to its mouth, chewing, occasionally dozing with one long arm draped over a limb.",
+    "alert": "Chewing stops; the ape sits upright, turns its wide face down toward the forest floor and stares, one hand gripping a vine, the other frozen mid-reach.",
+    "moving_away": "Rises and hand-over-hands steadily along a horizontal limb, swaying a slender tree until it bends across the gap, then transfers into the next crown and drifts deeper into the leaves.",
+    "fleeing": "Swings fast through the canopy with long arm-over-arm lunges, branches whipping and leaves showering down, rapidly putting layer after layer of foliage between itself and the ground.",
+    "defensive": "Faces the intruder from a branch, shakes the limbs violently, throws down snapped branches and loose fruit, and makes a deep open-mouthed kiss-squeak grimace while a clinging infant is pressed tight to its chest.",
+    "left_scene": "Only swaying branches, a few drifting leaves and an abandoned leafy nest remain in the empty green canopy."
+  },
+  "retreat_destination": "the dense upper canopy deeper in the forest",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 34.0,
+  "leave_scene_distance_m": 40.0,
+  "animal_speed_m_s": {
+    "moving_away": 0.6,
+    "fleeing": 2.5
+  },
+  "lighting": "Soft, diffuse equatorial daylight filtered green through layers of wet leaves, with narrow shafts of sun striking the mist.",
+  "init_frame": "Wide frame through the rainforest understory: the red-haired orangutan sits in a mid-ground tree fork feeding on figs, while far off along a muddy trail a lone trekker is a small figure between the trunks.",
+  "fallback_scene": "The trekker stops behind a buttress root and quietly watches with binoculars as the orangutan feeds and grooms undisturbed high in its tree, never changing its pace.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/bornean-orangutans"
+    ],
+    "retrieved": "2026-12-13T22:46:52Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

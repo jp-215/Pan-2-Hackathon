@@ -1,0 +1,45 @@
+{
+  "id": "bonobos",
+  "name": "Bonobo",
+  "animal_noun": "bonobo",
+  "visitor_noun": "forest trekker",
+  "legal_status": [
+    "IUCN Red List: endangered (per IFAW, https://www.ifaw.org/animals/bonobos)"
+  ],
+  "scene_description": "A humid clearing in the lowland rainforest of the Congo Basin, where buttressed hardwoods, hanging lianas and broad-leaved understory plants frame a litter-strewn forest floor beside a shallow swampy channel.",
+  "animal_appearance": "A slender, long-limbed great ape with glossy black hair, a dark face with pink lips, small ears and a neat centre-parted crown of hair, sitting upright with a fig held in one hand.",
+  "pup_appearance": "A small infant with sparse black fuzz, oversized pale-rimmed eyes and a pink-tinged face, clinging to its mother's belly or riding high on her back.",
+  "behavior_visuals": {
+    "resting": "The bonobo sits on the leaf litter picking at fallen fruit, grooming a companion's shoulder and occasionally lying back against a buttress root with one foot raised.",
+    "alert": "It stops chewing mid-bite, lifts its head and stares steadily toward the sound, mouth closed and shoulders tensed, while nearby group members fall silent and turn the same way.",
+    "moving_away": "It rises to a knuckle-walking crouch and ambles unhurriedly between the buttress roots, glancing back twice, then hauls itself hand over hand into a low liana tangle.",
+    "fleeing": "It bolts in a fast knuckle-run across the clearing with high-pitched peeping calls, swinging up a sapling and crashing through the canopy foliage, leaves and twigs raining down behind it.",
+    "defensive": "It stands bipedally with hair bristling, slaps the ground and a buttress root with both hands, swings a torn branch and makes a short rushing charge with a wide open-mouthed scream before retreating.",
+    "left_scene": "The empty clearing shows scattered fruit peels and a half-eaten fig on the leaf litter, a liana still swinging and dislodged leaves drifting down through still, humid air."
+  },
+  "retreat_destination": "the dense liana-draped canopy at the edge of the clearing",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 34.0,
+  "leave_scene_distance_m": 30.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.2,
+    "fleeing": 5.5
+  },
+  "lighting": "Soft diffuse daylight filtered through dense canopy, with shafts of sun and faint mist hanging over the damp forest floor.",
+  "init_frame": "Wide shot across the humid clearing: the bonobo sits mid-ground among buttress roots with fruit in hand, while far off along a muddy game trail a lone forest trekker is just visible between the tree trunks.",
+  "fallback_scene": "The trekker crouches motionless far back behind a screen of ferns, filming quietly as the bonobo group feeds, grooms and plays in the clearing, entirely undisturbed.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/bonobos"
+    ],
+    "retrieved": "2026-12-13T22:46:22Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

@@ -13,6 +13,10 @@ class SpeciesMeta(BaseModel):
     mother_pup_rule: Optional[dict] = None
     scene_description: str
     provenance: Optional[dict] = None
+    # "curated": hand-authored profile with sourced viewing rules.
+    # "ifaw": scraped directory animal; profile generated on first run,
+    #         viewing rule is a MODELLING ASSUMPTION default.
+    origin: str = "curated"
 
 
 class Assumption(BaseModel):

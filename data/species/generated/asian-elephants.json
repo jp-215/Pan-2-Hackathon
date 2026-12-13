@@ -1,0 +1,45 @@
+{
+  "id": "asian-elephants",
+  "name": "Asian elephant",
+  "animal_noun": "Asian elephant",
+  "visitor_noun": "safari guest",
+  "legal_status": [
+    "IUCN Red List: endangered (per IFAW, https://www.ifaw.org/animals/asian-elephants)"
+  ],
+  "scene_description": "A low-lying grassy glade beside a slow river at the edge of tropical deciduous forest, with bamboo thickets, scattered mud wallows, and forested hills rising behind.",
+  "animal_appearance": "A massive grey-skinned cow elephant with a long muscular trunk, relatively small rounded ears, a humped back and domed forehead, her hide dusted with dried mud from a nearby wallow.",
+  "pup_appearance": "A knee-high, fuzzy-haired calf with pinkish mottling around the trunk base and ears, trotting close under its mother's belly and clumsily swinging its short trunk.",
+  "behavior_visuals": {
+    "resting": "She stands in the open glade pulling up bunches of grass with her trunk, curling them into her mouth, tail and ears swinging slowly, occasionally flinging dust over her shoulders.",
+    "alert": "Feeding stops mid-motion; her head lifts, ears spread wide and still, trunk raised in an S-curve sniffing the air as she turns to face the disturbance.",
+    "moving_away": "She gives a low rumble, turns broadside and walks steadily toward the trees at an unhurried pace, the rest of the family falling into single file behind her with calves tucked between the adults.",
+    "fleeing": "The herd bunches tight and breaks into a heavy, ground-shaking run, trunks curled under, ears flattened back, trumpeting as grass and saplings are crushed flat in their wake.",
+    "defensive": "She wheels square to the threat, ears flared out hugely, head high and trunk tucked, kicks dust and takes a short thunderous stride forward with a shrill trumpet while the calf is pushed behind her legs.",
+    "left_scene": "The glade stands empty under drifting dust, with trampled grass, fresh dung, wide round footprints leading into the treeline, and bamboo still swaying where the herd pushed through."
+  },
+  "retreat_destination": "the bamboo and forest edge beyond the glade",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 45.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.5,
+    "fleeing": 6.5
+  },
+  "lighting": "Warm, hazy late-afternoon light slanting low across the grass with long shadows and humid mist rising off the river.",
+  "init_frame": "A wide establishing frame across the open glade: the elephant stands mid-ground beside a mud wallow, trunk gathering grass, while a lone safari guest is a small figure at the far edge of the clearing near the riverbank track.",
+  "fallback_scene": "The safari guest stays at the clearing's edge, lowering binoculars and keeping still, while the elephant feeds undisturbed in the warm light and the herd drifts slowly along the river.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/asian-elephants"
+    ],
+    "retrieved": "2026-12-13T22:44:13Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

@@ -32,6 +32,11 @@ MODELLING_ASSUMPTIONS: dict[str, dict] = {
     "stress_spike_touch": {"value": 0.45, "note": "Instant stress jump when the animal is touched."},
     "stress_spike_feed": {"value": 0.2, "note": "Instant stress jump when food is thrown."},
     "stress_spike_selfie": {"value": 0.08, "note": "Instant stress jump from close-range posing/phone flash."},
+    "stress_rate_drone": {"value": 0.09, "note": "Stress/s from a drone hovering overhead — the ground buffer gives no protection from aerial disturbance."},
+    "stress_spike_drone_launch": {"value": 0.1, "note": "Instant stress jump when the drone launches and first buzzes the animal."},
+    "stress_rate_noise": {"value": 0.05, "note": "Stress/s from loud music within earshot (inside noise_range_buffers x buffer)."},
+    "stress_spike_music": {"value": 0.1, "note": "Instant stress jump when loud music starts nearby."},
+    "noise_range_buffers": {"value": 3.0, "note": "Loud noise carries this many buffer-widths before it stops registering."},
     "stress_decay_per_s": {"value": 0.05, "note": "Exponential stress decay rate when nothing presses on the animal."},
     "pup_stress_multiplier": {"value": 1.6, "note": "Stress multiplier for a mother with a pup."},
     "alert_threshold": {"value": 0.2, "note": "Stress level at which the animal becomes alert."},
@@ -61,6 +66,7 @@ def run_sim(
     *,
     has_pup: bool = False,
     has_dog: bool = False,
+    group_size: int = 0,
     seed: int = 42,
     sim_seconds: float = SIM_SECONDS,
 ) -> dict:
@@ -73,7 +79,12 @@ def run_sim(
         visitor_pos=-species.start_distance_m,
         has_pup=has_pup,
         dog_present=has_dog,
+        group_size=group_size,
+        crowd=group_size,  # friends count as onlookers from t=0; copycats add on
     )
+    if group_size:
+        w.emit("crowd", "bystanders",
+               f"The {species.visitor_noun} arrives with {group_size} friends, phones already out.")
     visitor = Visitor(plan, species, params, rng)
     bystanders = Bystanders(species, params, rng)
     ranger = Ranger(species, params, rng)
@@ -126,6 +137,7 @@ def run_sim(
         "seed": seed,
         "has_pup": has_pup,
         "has_dog": has_dog,
+        "group_size": group_size,
         "dt": DT,
         "sim_seconds": sim_seconds,
         "plan": plan,
@@ -154,6 +166,8 @@ def _risk_flags(w: World, closest_dog_m: Optional[float], timeline: list[dict]) 
         "dog_contact_risk": dog_contact,
         "bite_risk": w.touch_contact or w.feed_attempted or was_defensive,
         "pup_separation_risk": w.has_pup and w.animal_state in ("fleeing", "left_scene"),
+        "drone_disturbance": w.drone_airborne,
+        "noise_disturbance": w.noise_on,
     }
 
 
@@ -163,6 +177,12 @@ def _enforcement(species, w: World, rule, closest_m, closest_dog_m, seconds_in_b
         outcome = ("Potential federal harassment case under the MMPA/ESA: physical contact "
                    "or dog contact with a protected animal.")
         severity = "federal"
+    elif (risk_flags["drone_disturbance"] or risk_flags["noise_disturbance"]) and reacted:
+        how = "a drone flown over the animal" if risk_flags["drone_disturbance"] else "loud noise aimed at the scene"
+        outcome = (f"Potential harassment: {how} visibly disturbed the animal even "
+                   "without entering the buffer — disturbance may amount to harassment "
+                   "under the MMPA/ESA, and many parks prohibit drones outright.")
+        severity = "possible_federal"
     elif seconds_in_buffer == 0:
         outcome = "No violation: the visitor never entered the buffer."
         severity = "none"

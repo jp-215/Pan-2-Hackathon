@@ -16,7 +16,8 @@ from pathlib import Path
 
 from application_layer.pipeline import run_branch, simulate_branch
 from application_layer.scenarios import BRANCHES, plan_from_text
-from application_layer.species import list_species, load_species
+from application_layer.species import list_species
+from application_layer.species_gen import ensure_species
 
 
 def print_summary(summary: dict) -> None:
@@ -42,7 +43,10 @@ def print_summary(summary: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--species", default="monk_seal", choices=list_species())
+    # Curated ids tab-complete; any IFAW slug (e.g. amur-leopard) also works —
+    # its profile is generated on first use.
+    ap.add_argument("--species", default="monk_seal",
+                    help=f"curated: {', '.join(list_species())}; or any IFAW slug from /api/animals")
     ap.add_argument("--branch", choices=BRANCHES)
     ap.add_argument("--all", action="store_true", help="run all four preset branches")
     ap.add_argument("--what-if", help="free text, e.g. 'what if I feed it?' (needs ANTHROPIC_API_KEY)")
@@ -61,7 +65,7 @@ def main() -> int:
 
     scenario = None
     if args.what_if:
-        species = load_species(args.species)
+        species = ensure_species(args.species)
         scenario = plan_from_text(args.what_if, species)
         print(f"Planned scenario: {scenario['summary']}")
         print(json.dumps(scenario["plan"], indent=2))

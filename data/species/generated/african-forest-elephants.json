@@ -1,0 +1,45 @@
+{
+  "id": "african-forest-elephants",
+  "name": "African forest elephant",
+  "animal_noun": "forest elephant",
+  "visitor_noun": "trekker",
+  "legal_status": [
+    "No sourced legal status in our data for this species"
+  ],
+  "scene_description": "A sunlit clearing, or bai, in dense Central African rainforest where a muddy stream cuts through trampled sedge grass and towering buttressed trees ring the opening.",
+  "animal_appearance": "A stocky, dark grey elephant smaller than its savanna cousins, with rounded ears, a hairy trunk, and straight, downward-pointing yellowish tusks, its hide streaked with drying mud.",
+  "pup_appearance": "A single waist-high calf with a short fuzzy coat of reddish-brown hair, soft wobbling trunk, and oversized feet, keeping close to its mother's front legs.",
+  "behavior_visuals": {
+    "resting": "It stands slack-limbed in the shallows, trunk dipping and swinging as it pulls up sedge, ears fanning slowly, tail flicking at flies.",
+    "alert": "Feeding stops mid-motion; the head lifts, ears spread wide and flatten forward, and the trunk rises in a slow periscope sweep toward the visitor while the body goes rigid and silent.",
+    "moving_away": "It turns its bulk away with a low rumble, calf tucked at its flank, and walks in a steady swinging stride toward the forest edge, pausing once to look back over its shoulder.",
+    "fleeing": "It wheels and crashes off at a heavy run, ears clamped back and trunk curled under, water and mud spraying, saplings snapping and whipping shut behind it.",
+    "defensive": "It squares up head-on, ears flared enormous, head raised and trunk tucked, kicks dust, then surges forward in a short thunderous mock charge with a trumpeting blast before halting and shaking its head.",
+    "left_scene": "The empty bai shows churned mud, water filling fresh dinner-plate footprints, a trail of flattened sedge leading to a dark gap in the tree wall, and settling clouds of flies."
+  },
+  "retreat_destination": "the shadowed forest wall at the edge of the clearing",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 40.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.5,
+    "fleeing": 9.0
+  },
+  "lighting": "Hazy midday sun filters through drifting mist above the clearing, throwing soft dappled light on the mud and deep green shade under the trees.",
+  "init_frame": "Wide shot across the clearing: the forest elephant stands mid-ground in the shallow stream pulling at sedge, while a lone trekker is a small figure at the far treeline.",
+  "fallback_scene": "The trekker crouches motionless at the clearing's edge behind a buttress root, watching through binoculars as the elephant and its calf feed undisturbed in the mud.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/african-forest-elephants"
+    ],
+    "retrieved": "2026-12-13T22:25:04Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

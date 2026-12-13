@@ -1,0 +1,45 @@
+{
+  "id": "african-bush-elephant",
+  "name": "African savannah elephant",
+  "animal_noun": "elephant",
+  "visitor_noun": "safari guest",
+  "legal_status": [
+    "IUCN Red List: endangered (per IFAW, https://www.ifaw.org/animals/african-bush-elephant)"
+  ],
+  "scene_description": "A wide open savannah of golden grass dotted with flat-topped acacias, a dry sandy riverbed curling through the mid-ground and low blue hills on the horizon.",
+  "animal_appearance": "An immense grey bull-sized adult with deeply wrinkled dust-caked hide, broad fanned ears, long curving ivory tusks and a swinging trunk, standing head and shoulders above the surrounding scrub.",
+  "pup_appearance": "A small round-bellied calf barely reaching its mother's knee, darker and hairier across the back, with a short floppy trunk it barely controls, staying tight beside her front legs.",
+  "behavior_visuals": {
+    "resting": "Stands loose and slow in the grass, ears fanning steadily, trunk tearing up tufts of grass and slapping them against a knee before feeding, tail flicking at flies.",
+    "alert": "Freezes mid-chew, head lifts and swings toward the vehicle, ears spread wide and held still, trunk raised in an S-curve testing the air.",
+    "moving_away": "Turns its bulk broadside and walks off at a steady rolling gait, calf tucked at its flank, shouldering through the brush and flattening a path in the grass.",
+    "fleeing": "Breaks into a fast heavy stride with ears pinned back and trunk swinging low, dust kicking up in a long plume as the herd bunches and surges toward the trees.",
+    "defensive": "Spins to face forward, ears flared to their full width, head high and trunk curled under, shaking its head with a lifted foot and taking a short, stiff-legged rush before stopping.",
+    "left_scene": "Empty golden grass with a flattened trail of broken stems, scattered dung and drifting dust where the herd passed, oxpeckers settling back on the scrub."
+  },
+  "retreat_destination": "the acacia tree line beyond the dry riverbed",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 50.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.4,
+    "fleeing": 8.0
+  },
+  "lighting": "Low warm late-afternoon sun throwing long shadows across the grass and backlighting the hanging dust.",
+  "init_frame": "Wide establishing shot: the elephant stands mid-ground beside the sandy riverbed, grass to its knees, while a safari guest watches as a small distant figure at the far edge of the frame.",
+  "fallback_scene": "The elephant feeds calmly among the acacias, dusting its back with sand, while the safari guest stays far off in the shade of the vehicle, binoculars raised, never approaching.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/african-bush-elephant"
+    ],
+    "retrieved": "2026-12-13T22:42:55Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

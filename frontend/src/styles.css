@@ -111,3 +111,97 @@ video { width: 100%; border-radius: 10px; background: #000; display: block; }
 .history-row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 5px 0; font-size: 13px; }
 .history-row small { color: var(--muted); }
 .plan-review textarea { width: 100%; font: 12.5px/1.4 ui-monospace, monospace; margin: 8px 0; }
+
+/* ---------- species dashboard ---------- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+.dash-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dash-head h2 { margin: 0; font-size: 20px; }
+.muted-note { color: var(--muted); }
+
+.preview-box {
+  aspect-ratio: 16 / 9; border: 1px dashed var(--line); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 13px; text-align: center; padding: 12px;
+  background: #f6fafc;
+}
+.preview-box.shimmer {
+  background: linear-gradient(100deg, #eef3f7 40%, #f8fcff 50%, #eef3f7 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+.preview-wrap { position: relative; }
+.preview-wrap video { width: 100%; border-radius: 12px; display: block; background: #000; }
+.preview-wrap .badge { position: absolute; top: 8px; left: 8px; }
+.auto-toggle { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+.status-pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  color: #fff; vertical-align: middle;
+}
+.status-cr { background: var(--danger); }
+.status-en { background: #d35400; }
+.status-vu { background: var(--warn); }
+.status-nt { background: #8a8f3d; }
+.status-lc { background: var(--ok); }
+.status-unknown { background: #9aa7b2; }
+
+.status-quote { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--line);
+  font-size: 13px; color: var(--muted); }
+
+.fact-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.fact-chip {
+  font-size: 12px; line-height: 1.35; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: #f6fafc; max-width: 46%;
+}
+.fact-population { border-left: 3px solid var(--danger); }
+.fact-lifespan { border-left: 3px solid var(--accent); }
+.fact-size { border-left: 3px solid var(--warn); }
+.fact-speed { border-left: 3px solid #5b6b7a; }
+@media (max-width: 900px) { .fact-chip { max-width: 100%; } }
+
+.intel-sections { margin-top: 8px; }
+.intel-sections summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.intel-section-card {
+  margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 10px; font-size: 13px; background: #fbfdfe;
+}
+.intel-section-card p { margin: 4px 0 0; color: var(--muted); }
+
+.directory-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px 14px; margin-top: 8px; font-size: 13px;
+}
+
+/* ---------- run KPIs ---------- */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px; margin-top: 10px;
+}
+.kpi { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fbfdfe; }
+.kpi-value { font-size: 17px; font-weight: 700; }
+.kpi-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.kpi-ok .kpi-value { color: var(--ok); }
+.kpi-warn .kpi-value { color: var(--warn); }
+.kpi-bad .kpi-value { color: var(--danger); }
+
+/* ---------- comparison table ---------- */
+.compare-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+.compare-table th, .compare-table td { padding: 7px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.compare-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.compare-label { color: var(--muted); }
+.compare-baseline { background: #eef7f1; }
+.compare-worst { color: var(--danger); font-weight: 700; }
+
+/* ---------- ranger debrief ---------- */
+.debrief {
+  margin-top: 10px; padding: 10px 14px; border-left: 3px solid var(--accent);
+  background: #f4f9f9; border-radius: 0 10px 10px 0; font-size: 14px;
+}
+.debrief p { margin: 6px 0; }

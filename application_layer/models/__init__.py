@@ -2,11 +2,17 @@
 everything re-exported here so routers/handlers import from one place."""
 
 from .catalog import Assumption, CatalogResponse, SpeciesMeta
+from .intelligence import (AnimalIntel, AnimalListResponse, AnimalSection,
+                           AnimalSummary, KeyFact, PreviewStatus,
+                           SpeciesIntelResponse)
 from .plan import PlanRequest, PlanResponse
-from .run import ClipOut, JobCreated, JobStatus, MonitorOut, RunOut, RunRequest
+from .run import (ClipOut, DebriefOut, JobCreated, JobStatus, MonitorOut,
+                  RunOut, RunRequest)
 
 __all__ = [
     "Assumption", "CatalogResponse", "SpeciesMeta",
+    "AnimalIntel", "AnimalListResponse", "AnimalSection", "AnimalSummary",
+    "KeyFact", "PreviewStatus", "SpeciesIntelResponse",
     "PlanRequest", "PlanResponse",
-    "ClipOut", "JobCreated", "JobStatus", "MonitorOut", "RunOut", "RunRequest",
+    "ClipOut", "DebriefOut", "JobCreated", "JobStatus", "MonitorOut", "RunOut", "RunRequest",
 ]

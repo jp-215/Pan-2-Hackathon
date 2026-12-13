@@ -1,13 +1,22 @@
 import { useState } from "react";
 import type { BranchRunState } from "../hooks/useBranchRuns";
 import { Card } from "./Card";
-import { ConsequencesPanel, EnforcementPanel, MonitorPanel } from "./Panels";
+import { Debrief } from "./Debrief";
+import { ConsequencesPanel, EnforcementPanel, KpiRow, MonitorPanel } from "./Panels";
 import { TimelineChart } from "./TimelineChart";
 import { VideoPlayer } from "./VideoPlayer";
 
 /** One branch's outcome as a bento cluster: video tile, synced timeline tile,
  * enforcement tile, consequences tile. */
-export function BranchResult({ run, playToken }: { run: BranchRunState; playToken: number }) {
+export function BranchResult({
+  run,
+  playToken,
+  iucnStatus,
+}: {
+  run: BranchRunState;
+  playToken: number;
+  iucnStatus?: string | null;
+}) {
   const [currentT, setCurrentT] = useState(0);
 
   if (run.status === "running") {
@@ -37,6 +46,8 @@ export function BranchResult({ run, playToken }: { run: BranchRunState; playToke
         </small>
       </div>
       <VideoPlayer summary={summary} onTime={setCurrentT} playToken={playToken} />
+      <KpiRow result={result} summary={summary} iucnStatus={iucnStatus} />
+      <Debrief jobId={run.jobId} />
       <div style={{ marginTop: 10 }}>
         <TimelineChart result={result} currentT={currentT} />
       </div>

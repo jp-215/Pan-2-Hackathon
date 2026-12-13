@@ -1,0 +1,45 @@
+{
+  "id": "black-rhinos",
+  "name": "Black rhino",
+  "animal_noun": "black rhino",
+  "visitor_noun": "safari guest",
+  "legal_status": [
+    "IUCN Red List: critically endangered (per IFAW, https://www.ifaw.org/animals/black-rhinos)"
+  ],
+  "scene_description": "A wide semi-desert savannah of thorny acacia scrub and dry grass, with a shallow mud wallow and a line of denser woodland along a dry riverbed in the distance.",
+  "animal_appearance": "A massive grey, mud-caked rhinoceros with thick folded hide, small flicking tubular ears and two forward-curving horns on its snout, the front one long and tapered, with a narrow hooked upper lip built for stripping twigs.",
+  "pup_appearance": "A knee-high calf of the same grey hide with only a stubby horn bump, trotting close behind its mother's flank.",
+  "behavior_visuals": {
+    "resting": "Standing half-sunk in the shallow mud pool or browsing woody shrubs, hooked lip curling around twigs, tail swishing and ears rotating lazily.",
+    "alert": "Head lifts sharply, both ears swivel and lock forward, body goes rigid as it snorts and swings its nose into the breeze, testing the air.",
+    "moving_away": "Turns broadside and walks off at a stiff, swinging trot, head low, scattering dust and glancing back over its shoulder.",
+    "fleeing": "Breaks into a surprisingly fast heavy gallop, tail kinked upright, hooves throwing clods of earth and dust as it crashes through low scrub.",
+    "defensive": "Lowers its head so the long front horn points forward, ears pinned back, puffing loud snorts and making a short stamping mock-charge before wheeling aside, keeping the calf behind its body.",
+    "left_scene": "An empty churned mud wallow, deep three-toed tracks and a drifting haze of dust between the thornbushes, with snapped twigs where it browsed."
+  },
+  "retreat_destination": "the dense thorn scrub along the dry riverbed",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 36.0,
+  "leave_scene_distance_m": 45.0,
+  "animal_speed_m_s": {
+    "moving_away": 2.5,
+    "fleeing": 11.0
+  },
+  "lighting": "Low golden early-morning sun casting long shadows through the thorn trees with a soft dust haze in the air.",
+  "init_frame": "A wide establishing shot across the dry savannah: the mud-smeared black rhino stands mid-ground beside its wallow, browsing a thornbush, while a lone safari guest watches as a small figure far off near a vehicle on the track.",
+  "fallback_scene": "The rhino continues browsing and wallowing undisturbed in the warm light while the safari guest stays far back by the vehicle, simply watching through binoculars.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/black-rhinos"
+    ],
+    "retrieved": "2026-12-13T22:44:38Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

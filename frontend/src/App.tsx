@@ -1,9 +1,13 @@
 import { useMemo, useState } from "react";
 import { BranchResult } from "./components/BranchResult";
 import { BentoGrid, Card } from "./components/Card";
+import { ComparisonCard } from "./components/Comparison";
 import { BranchPicker, ModeSelect, SpeciesSelect } from "./components/Controls";
 import { HistoryPanel, SourcesPanel } from "./components/Panels";
 import { PlanReview } from "./components/PlanReview";
+import { SpeciesDashboard } from "./components/SpeciesDashboard";
+import { useAnimalIntel } from "./hooks/useAnimalIntel";
+import { usePreview } from "./hooks/usePreview";
 import { useBranchRuns } from "./hooks/useBranchRuns";
 import { useCatalog } from "./hooks/useCatalog";
 import { usePlanner } from "./hooks/usePlanner";
@@ -17,10 +21,20 @@ export default function App() {
   const { history, refresh: refreshHistory } = useRunHistory();
 
   const [speciesId, setSpeciesId] = useState("monk_seal");
+  const animalIntel = useAnimalIntel(speciesId);
+  const [autoPreview, setAutoPreview] = useState(
+    () => localStorage.getItem("autoPreview") !== "off",
+  );
+  const toggleAutoPreview = (v: boolean) => {
+    setAutoPreview(v);
+    localStorage.setItem("autoPreview", v ? "on" : "off");
+  };
   const [selected, setSelected] = useState<Set<string>>(new Set(["respect", "selfie"]));
   const [mode, setMode] = useState<RenderMode>("dry");
   const [whatIf, setWhatIf] = useState("");
   const [playToken, setPlayToken] = useState(0);
+  const [compareRespect, setCompareRespect] = useState(true);
+  const preview = usePreview(speciesId, autoPreview, mode);
 
   const species = useMemo(
     () => catalog?.species.find((s) => s.id === speciesId) ?? catalog?.species[0],
@@ -39,7 +53,10 @@ export default function App() {
     });
 
   const runSelected = async () => {
-    await runBranches(speciesId, [...selected].map((b) => ({ branch: b })), mode);
+    const branches = [...selected];
+    // The respectful twin: judge every risky branch against the baseline.
+    if (compareRespect && !selected.has("respect")) branches.unshift("respect");
+    await runBranches(speciesId, branches.map((b) => ({ branch: b })), mode);
     refreshHistory();
   };
 
@@ -74,6 +91,16 @@ export default function App() {
           <BranchPicker branches={catalog.branches} selected={selected} onToggle={toggleBranch} />
         </div>
         <div className="controls-row">
+          <label style={{ fontSize: 13, color: "var(--muted)" }}>
+            <input
+              type="checkbox"
+              checked={compareRespect}
+              onChange={(e) => setCompareRespect(e.target.checked)}
+            />{" "}
+            always compare against the respectful baseline
+          </label>
+        </div>
+        <div className="controls-row">
           <input
             style={{ flex: 1, maxWidth: 480 }}
             placeholder='Or ask your own: "what if I feed it?"'
@@ -95,9 +122,28 @@ export default function App() {
         <PlanReview scenario={planner.scenario} onRun={runCustom} onCancel={planner.reset} />
       )}
 
+      <ComparisonCard runs={runList} />
+
       {runList.map((run) => (
-        <BranchResult key={run.key} run={run} playToken={playToken} />
+        <BranchResult
+          key={run.key}
+          run={run}
+          playToken={playToken}
+          iucnStatus={animalIntel.intel?.intel?.iucn_status}
+        />
       ))}
+
+      {!animalIntel.unavailable && (
+        <Card span={12} title="Species dashboard (IFAW · scraped directory)">
+          <SpeciesDashboard
+            intel={animalIntel.intel}
+            directory={animalIntel.directory}
+            preview={preview}
+            auto={autoPreview}
+            onToggleAuto={toggleAutoPreview}
+          />
+        </Card>
+      )}
 
       <Card span={12} title="Sources & modelling assumptions">
         <p style={{ marginTop: 0 }}>

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query
 
 from .. import handlers
-from ..models import JobCreated, JobStatus, RunOut, RunRequest
+from ..models import DebriefOut, JobCreated, JobStatus, RunOut, RunRequest
 
 router = APIRouter(tags=["runs"])
 
@@ -19,3 +19,8 @@ def job(job_id: str) -> JobStatus:
 @router.get("/runs", response_model=list[RunOut])
 def runs(limit: int = Query(default=50, ge=1, le=500)) -> list[RunOut]:
     return handlers.list_runs(limit)
+
+
+@router.post("/job/{job_id}/debrief", response_model=DebriefOut)
+def debrief(job_id: str) -> DebriefOut:
+    return handlers.create_debrief(job_id)

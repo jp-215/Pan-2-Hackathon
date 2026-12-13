@@ -5,6 +5,7 @@ import type { JobStatus, PlannedScenario, RenderMode } from "../types";
 export interface BranchRunState {
   key: string; // branch id or "custom"
   status: "running" | "done" | "error";
+  jobId?: string;
   summary?: JobStatus["summary"];
   result?: JobStatus["result"];
   error?: string;
@@ -54,6 +55,7 @@ export function useBranchRuns() {
               mock: mode === "mock",
               space: mode === "space",
             });
+            update({ jobId: job_id });
             for (;;) {
               const job = await api.get<JobStatus>(`/api/job/${job_id}`);
               if (job.status !== "running") {

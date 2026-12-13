@@ -1,0 +1,45 @@
+{
+  "id": "african-wild-dogs",
+  "name": "African wild dog",
+  "animal_noun": "African wild dog",
+  "visitor_noun": "safari guest",
+  "legal_status": [
+    "IUCN Red List: endangered (per IFAW, https://www.ifaw.org/animals/african-wild-dogs)"
+  ],
+  "scene_description": "A wide stretch of open savanna plain edged with sparse mopane woodland in western Zimbabwe, pale dry grass broken by low termite mounds and scattered thorn scrub.",
+  "animal_appearance": "A lean, long-legged dog with huge rounded ears, a mottled 'painted' coat blotched in red, black, brown, yellow and white in a pattern unique to the individual, a dark muzzle and a white-tipped bushy tail.",
+  "pup_appearance": "Dark, stocky pups with blunt muzzles and oversized ears, their blotchy red-and-white markings still emerging, tumbling together near the den mouth.",
+  "behavior_visuals": {
+    "resting": "Several dogs lie sprawled flat on their sides in the shade of a thorn bush, ears twitching, one or two sitting upright grooming a packmate while pups nose at adults' faces.",
+    "alert": "Heads snap up in unison, the huge round ears swivel forward and lock on, bodies rise to a standing freeze with tails held low and still as the pack stares in one direction.",
+    "moving_away": "The pack rises and files off at a loose trot in single line, heads turning back over shoulders, tails low, occasionally pausing to regroup and glance behind.",
+    "fleeing": "The pack breaks into a long, tireless lope across the open grass, scattering briefly then streaming together into a fast bounding run that quickly takes them over the rise.",
+    "defensive": "Adults form a loose semicircle in front of the pups, hackles raised along the spine, ears flattened back, muzzles lowered with bared teeth, giving short lunging feints and bursts of high twittering and growling before darting back.",
+    "left_scene": "Flattened ovals of pressed grass where the dogs lay, a drifting puff of dust over the trail, and scattered paw prints leading toward the distant tree line."
+  },
+  "retreat_destination": "the sparse mopane tree line beyond the grass flats",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 45.0,
+  "animal_speed_m_s": {
+    "moving_away": 2.5,
+    "fleeing": 13.0
+  },
+  "lighting": "Low golden early-morning sun casting long shadows across the dew-dulled grass, with a soft haze on the horizon.",
+  "init_frame": "A wide establishing shot across the open savanna: a pack of painted dogs lounging and milling beside a termite mound in the mid-ground, with a lone safari guest standing small and still beside a parked vehicle far off at the left edge of frame.",
+  "fallback_scene": "A calm documentary frame of the pack grooming and play-bowing in the morning light while the safari guest watches motionless from the distant vehicle, lowering binoculars without ever stepping closer.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/african-wild-dogs"
+    ],
+    "retrieved": "2026-12-13T22:43:27Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

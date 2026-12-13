@@ -52,6 +52,9 @@ class World:
     visitor_action: str = "observe"
     touch_contact: bool = False
     feed_attempted: bool = False
+    drone_airborne: bool = False  # aerial stressor: ignores the ground buffer
+    noise_on: bool = False        # loud music/speaker near the scene
+    group_size: int = 0           # friends who arrived WITH the visitor (joins crowd)
     events: list[Event] = field(default_factory=list)
 
     @property
@@ -120,6 +123,18 @@ class Visitor:
                 if w.dog_present and w.dog_pos is None:
                     w.dog_pos = w.visitor_pos
                     w.emit("human_action", "visitor", f"The {vis} unclips the dog's leash; the dog runs toward the {noun}.")
+            elif name == "drone":
+                if not w.drone_airborne:
+                    w.drone_airborne = True
+                    self.spike += self.params["stress_spike_drone_launch"]
+                    w.emit("human_action", "visitor",
+                           f"The {vis} launches a small camera drone; it buzzes low over the {noun}.")
+            elif name == "play_music":
+                if not w.noise_on:
+                    w.noise_on = True
+                    self.spike += self.params["stress_spike_music"]
+                    w.emit("human_action", "visitor",
+                           f"The {vis} sets down a speaker and turns up loud music near the {noun}.")
             else:
                 raise ValueError(f"Unknown action: {name}")
 
@@ -218,6 +233,11 @@ class Animal:
             pressure += p["stress_rate_dog"] * (1.0 - dd / buffer_m)
         if w.crowd > 0 and w.visitor_distance < 2 * buffer_m:
             pressure += p["stress_rate_crowd"] * min(w.crowd, 10) / 10.0
+        # Aerial and acoustic stressors are not stopped by the ground buffer.
+        if w.drone_airborne:
+            pressure += p["stress_rate_drone"]
+        if w.noise_on and w.visitor_distance < p["noise_range_buffers"] * buffer_m:
+            pressure += p["stress_rate_noise"]
 
         if w.has_pup:
             pressure *= p["pup_stress_multiplier"]
