@@ -6,6 +6,7 @@ or the database engine directly."""
 from __future__ import annotations
 
 import json
+import logging
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -46,12 +47,19 @@ class Orchestrator:
                 dry_run=not (req.render or req.space), mock=req.mock, space=req.space,
             )
             timeline = json.loads((from_root(summary["out_dir"]) / "timeline.json").read_text())
-            self._persist(job_id, summary)
-            with self._lock:
-                self._jobs[job_id] = {"status": "done", "summary": summary, "result": timeline}
         except Exception as e:  # surfaced verbatim to the UI
             with self._lock:
                 self._jobs[job_id] = {"status": "error", "error": str(e)}
+            return
+        # Persistence must never fail a run that rendered successfully — the
+        # artifacts are already on disk; history is best-effort.
+        try:
+            self._persist(job_id, summary)
+        except Exception as e:
+            logging.getLogger("whatif").warning("run %s persisted FAILED: %s", job_id, e)
+            summary = {**summary, "persist_error": str(e)}
+        with self._lock:
+            self._jobs[job_id] = {"status": "done", "summary": summary, "result": timeline}
 
     # -- persistence -----------------------------------------------------------
 
