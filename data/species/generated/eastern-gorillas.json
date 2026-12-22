@@ -1,0 +1,45 @@
+{
+  "id": "eastern-gorillas",
+  "name": "Eastern gorilla",
+  "animal_noun": "gorilla",
+  "visitor_noun": "trekking tourist",
+  "legal_status": [
+    "IUCN Red List: critically endangered (per IFAW, https://www.ifaw.org/animals/eastern-gorillas)"
+  ],
+  "scene_description": "A steep clearing in misty Afromontane rainforest, dense with wild celery, nettles and bamboo under a canopy of moss-draped trees.",
+  "animal_appearance": "A massive silverback with a robust, muscular body, broad chest and protruding abdomen, covered in long coarse black fur except for the bare black face, hands and feet and a grey saddle across his back.",
+  "pup_appearance": "A small infant with sparse black fuzz and a bare pink-black face, clinging to its mother's chest or tumbling and chasing through the vegetation nearby.",
+  "behavior_visuals": {
+    "resting": "He sits slumped among the foliage knuckle-resting on one hand, lazily stripping stems and chewing, while a female grooms his shoulder and a youngster swings on a sapling behind him.",
+    "alert": "Chewing stops; he lifts his head, fixes the visitor with a steady sidelong stare, lips tightening, and the troop around him falls quiet and still.",
+    "moving_away": "He rises onto all fours and knuckle-walks unhurriedly downslope through the nettles, pausing once to glance back as the females and young fold into the greenery after him.",
+    "fleeing": "He crashes off through the undergrowth at a heavy knuckle-running gallop, vegetation whipping and snapping shut behind him as the troop scatters into the trees with sharp barking calls.",
+    "defensive": "He rears upright to full height, chest-beats with cupped hands in a hollow pok-pok-pok, roars with lips drawn back, then slams down and makes a short bluff rush that flattens the plants in front of him.",
+    "left_scene": "Only the trampled green hollow remains — flattened nettles, crushed celery stalks, a half-chewed stem and swaying bamboo where the troop pushed through, mist drifting back in."
+  },
+  "retreat_destination": "the dense bamboo and tree-fern thicket downslope",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 34.0,
+  "leave_scene_distance_m": 30.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.1,
+    "fleeing": 5.5
+  },
+  "lighting": "Soft, diffuse grey-green light filtering through low cloud and canopy, with drifting mist catching the morning sun.",
+  "init_frame": "A wide frame across the misty hillside clearing: the silverback sits mid-ground among broad green leaves with his troop half-hidden around him, while a trekking tourist stands far off at the forest edge with a camera lowered.",
+  "fallback_scene": "The gorilla keeps feeding and grooming in the dappled clearing while the tourist watches silently from the far treeline, crouched low and unmoving as mist slides between them.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/eastern-gorillas"
+    ],
+    "retrieved": "2026-12-22T08:37:58Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

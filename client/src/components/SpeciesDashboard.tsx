@@ -29,7 +29,7 @@ export function StatusPill({ status }: { status?: string | null }) {
   return <span className={`status-pill ${STATUS_CLASS[status] ?? "status-unknown"}`}>{status}</span>;
 }
 
-function PreviewTile({ preview }: { preview: PreviewStatus | null }) {
+export function PreviewTile({ preview }: { preview: PreviewStatus | null }) {
   if (!preview || preview.status === "none")
     return <div className="preview-box muted-note">no habitat preview yet</div>;
   if (preview.status === "running")
@@ -50,7 +50,7 @@ function PreviewTile({ preview }: { preview: PreviewStatus | null }) {
   );
 }
 
-function SectionCards({ title, icon, sections }: { title: string; icon: string; sections: AnimalSection[] }) {
+export function SectionCards({ title, icon, sections }: { title: string; icon: string; sections: AnimalSection[] }) {
   if (sections.length === 0) return null;
   return (
     <details className="intel-sections">

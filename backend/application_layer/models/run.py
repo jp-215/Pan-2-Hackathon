@@ -26,6 +26,7 @@ class JobStatus(BaseModel):
     result: Optional[dict] = None
     error: Optional[str] = None
     audit: Optional[dict] = None  # blind-audit report (audit jobs only)
+    stage: Optional[str] = None   # audit jobs while running: audit.AUDIT_STAGES
 
 
 class ClipOut(BaseModel):

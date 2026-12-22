@@ -18,6 +18,9 @@ export interface SpeciesMeta {
   /** "curated" = sourced viewing rules; "ifaw" = scraped animal, profile
    * generated on first run with an assumption-default viewing rule. */
   origin?: "curated" | "ifaw";
+  /** Descriptive profile text (curated, or IFAW once its profile is generated). */
+  animal_appearance?: string | null;
+  behavior_visuals?: Record<string, string> | null;
 }
 
 export interface BranchInfo {
@@ -75,6 +78,7 @@ export interface Ecology {
 }
 
 export interface SimResult {
+  dt?: number;
   branch: string;
   sim_seconds: number;
   plan: { t: number; action: string; params?: Record<string, number> }[];
@@ -255,6 +259,7 @@ export interface AuditTrack {
 export interface AuditAgent {
   label: string;
   analysis?: string;
+  kid_summary?: string;
   error?: string;
 }
 
@@ -293,6 +298,7 @@ export interface AuditReport {
 
 export interface AuditJobStatus extends JobStatus {
   audit?: AuditReport;
+  stage?: string | null;
 }
 
 export type AuditRenderMode = "pan2" | "mock" | "dry";

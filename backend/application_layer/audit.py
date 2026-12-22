@@ -25,7 +25,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from random import Random
-from typing import Literal, Optional
+from typing import Callable, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -205,6 +205,7 @@ class HumanFrame(BaseModel):
 class HumanReport(BaseModel):
     frames: list[HumanFrame]
     analysis: str = Field(description="3-5 sentences: how the visitor(s) behaved toward the animal over the whole video")
+    kid_summary: str = Field(description="ONE short sentence a 7-year-old understands, describing what happened (no numbers, no jargon)")
 
 
 class AnimalFrame(BaseModel):
@@ -217,6 +218,7 @@ class AnimalFrame(BaseModel):
 class AnimalReport(BaseModel):
     frames: list[AnimalFrame]
     analysis: str = Field(description="3-5 sentences: the animal's behavioural response over the whole video, and what it suggests about disturbance")
+    kid_summary: str = Field(description="ONE short sentence a 7-year-old understands, describing what happened (no numbers, no jargon)")
 
 
 class SceneFrame(BaseModel):
@@ -231,6 +233,7 @@ class SceneFrame(BaseModel):
 class SceneReport(BaseModel):
     frames: list[SceneFrame]
     analysis: str = Field(description="2-3 sentences on the scene: crowding, equipment, signage, enforcement presence")
+    kid_summary: str = Field(description="ONE short sentence a 7-year-old understands, describing what happened (no numbers, no jargon)")
 
 
 AGENTS: dict[str, dict] = {
@@ -486,7 +489,7 @@ def score(pred: list[dict], truth: list[dict], pred_c: dict, truth_c: dict) -> d
 # ---------------------------------------------------------------------------
 
 def audit_encounter(summary: dict, result: dict, species: SpeciesProfile,
-                    use_agents: bool = True) -> dict:
+                    use_agents: bool = True, progress: Callable[[str], None] = lambda s: None) -> dict:
     """Build the audit report for an already-run branch (see pipeline.run_branch)."""
     times = sample_times(result["sim_seconds"])
     truth = ground_truth(result, times)
@@ -509,6 +512,7 @@ def audit_encounter(summary: dict, result: dict, species: SpeciesProfile,
         "assumptions": AUDIT_ASSUMPTIONS,
         "disclaimer": DISCLAIMER,
     }
+    progress("frames")
     frames = extract_frames(summary["clips"], times)
     if not frames:
         report["status"] = "no_video"
@@ -523,12 +527,14 @@ def audit_encounter(summary: dict, result: dict, species: SpeciesProfile,
         report["reason"] = "The vision agents need ANTHROPIC_API_KEY."
         return report
 
+    progress("agents")
     agents = run_agents(frames, species)
     for name, out in agents.items():
         report["agents"][name].update(out)
     pred = merge_observations(times, agents)
     pred_c = assess_compliance(pred, species, result["has_pup"])
     report["prediction"] = {"track": pred, "compliance": pred_c}
+    progress("scoring")
     report["scores"] = score(pred, truth, pred_c, truth_c)
     report["status"] = "partial" if any("error" in a for a in agents.values()) else "done"
     return report
@@ -545,15 +551,23 @@ def _video_key(clips: list[dict]) -> Optional[list]:
     return key
 
 
+AUDIT_STAGES = ["profile", "render", "frames", "agents", "scoring"]
+
+
 def run_audit(species_id: str, seed: int = 42, dry_run: bool = False, mock: bool = False,
-              use_agents: bool = True) -> dict:
+              use_agents: bool = True, progress: Callable[[str], None] = lambda s: None) -> dict:
     """Random encounter -> sim -> render (cached by seed) -> blind agents ->
-    score. Writes out/<species>/audit_<seed>/audit.json."""
+    score. Writes out/<species>/audit_<seed>/audit.json. `progress` is told
+    each stage in AUDIT_STAGES as it starts (the UI's loader shows it)."""
+    from .config import load_env
     from .pipeline import run_branch
     from .species_gen import ensure_species
 
+    load_env()  # CLI/script callers never imported settings; the agents need the key
+    progress("profile")
     species = ensure_species(species_id)
     scenario = random_scenario(species, seed)
+    progress("render")
     summary = run_branch(species_id, branch=f"audit_{seed}", scenario=scenario, seed=seed,
                          dry_run=dry_run, mock=mock)
     out_dir = from_root(summary["out_dir"])
@@ -568,7 +582,11 @@ def run_audit(species_id: str, seed: int = 42, dry_run: bool = False, mock: bool
         if cached.get("video_key") == key and cached.get("status") in ("done", "partial"):
             return {"summary": summary, "result": result, "audit": {**cached, "cached": True}}
 
-    report = audit_encounter(summary, result, species, use_agents=use_agents)
+    report = audit_encounter(summary, result, species, use_agents=use_agents, progress=progress)
     report["video_key"] = key
-    cache.write_text(json.dumps(report, indent=2))
+    # Never let a degraded run (no key, no video, agents skipped) replace a
+    # complete cached analysis of the same encounter.
+    previous_ok = cache.exists() and json.loads(cache.read_text()).get("status") in ("done", "partial")
+    if report["status"] in ("done", "partial") or not previous_ok:
+        cache.write_text(json.dumps(report, indent=2))
     return {"summary": summary, "result": result, "audit": report}
