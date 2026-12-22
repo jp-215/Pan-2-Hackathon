@@ -1,0 +1,45 @@
+{
+  "id": "wolves",
+  "name": "Wolf",
+  "animal_noun": "wolf",
+  "visitor_noun": "hiker",
+  "legal_status": [
+    "IUCN Red List: least concern (per IFAW, https://www.ifaw.org/animals/wolves)"
+  ],
+  "scene_description": "A wide subalpine meadow fringed with spruce and lodgepole pine in a remote northern wilderness, cut by a shallow gravel creek and scattered deadfall.",
+  "animal_appearance": "A large grey wolf, long-legged and deep-chested with a grizzled grey-and-tawny coat, pale cheeks and throat, erect triangular ears, amber eyes that catch the low light, and a thick bushy tail held low.",
+  "pup_appearance": "A stocky, woolly pup with a sooty-grey coat, short muzzle, oversized rounded ears and paws, and a stubby tail, standing barely knee-high to the adult.",
+  "behavior_visuals": {
+    "resting": "The wolf lies curled on a patch of open gravel near the creek with its tail across its nose, occasionally lifting its head to scan the meadow, or stands loose-limbed sniffing at the ground.",
+    "alert": "It rises and freezes side-on, head up and ears pricked forward, eyes locked on the hiker, muzzle working the air as it tests the wind, one forepaw held still mid-step.",
+    "moving_away": "It swings its head away and breaks into a long, low trot across the meadow, shoulders rolling and tail trailing straight behind, pausing once to glance back over its shoulder before continuing.",
+    "fleeing": "It wheels on its haunches and bounds into a flat-out gallop, body stretched low, hind feet throwing up gravel and grass, vanishing between the trunks in a few seconds.",
+    "defensive": "It stands stiff-legged and broadside with hackles raised along its spine, tail held rigid and horizontal, ears flattened back, lips peeled into a snarl as it gives a short stiff feint forward before backing toward its pup.",
+    "left_scene": "The empty meadow holds only flattened grass where it lay, a scatter of fresh tracks in the creek gravel, and the dark unbroken line of spruce beyond."
+  },
+  "retreat_destination": "the spruce tree line at the far edge of the meadow",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 45.0,
+  "animal_speed_m_s": {
+    "moving_away": 3.0,
+    "fleeing": 14.0
+  },
+  "lighting": "Low golden dusk light rakes across the meadow, throwing long shadows and catching the silver tips of the wolf's guard hairs.",
+  "init_frame": "Wide establishing shot: the wolf stands mid-ground on the open gravel bar of the creek, head raised in the slanting dusk light, while far in the background a lone hiker moves along the meadow edge, small against the dark spruce.",
+  "fallback_scene": "A calm documentary frame: the hiker crouches motionless at the far side of the meadow with binoculars raised while the wolf drinks unhurriedly at the creek, neither closing the gap between them.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/wolves"
+    ],
+    "retrieved": "2026-12-22T08:30:08Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

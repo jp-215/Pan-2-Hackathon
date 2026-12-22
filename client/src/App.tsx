@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { AnimalPicker } from "./components/AnimalPicker";
+import { AuditResult } from "./components/AuditResult";
 import { BranchResult } from "./components/BranchResult";
 import { BentoGrid, Card } from "./components/Card";
 import { ComparisonCard } from "./components/Comparison";
@@ -7,12 +9,13 @@ import { HistoryPanel, SourcesPanel } from "./components/Panels";
 import { PlanReview } from "./components/PlanReview";
 import { SpeciesDashboard } from "./components/SpeciesDashboard";
 import { useAnimalIntel } from "./hooks/useAnimalIntel";
+import { useAudit } from "./hooks/useAudit";
 import { usePreview } from "./hooks/usePreview";
 import { useBranchRuns } from "./hooks/useBranchRuns";
 import { useCatalog } from "./hooks/useCatalog";
 import { usePlanner } from "./hooks/usePlanner";
 import { useRunHistory } from "./hooks/useRunHistory";
-import type { PlannedScenario, RenderMode } from "./types";
+import type { AuditRenderMode, PlannedScenario, RenderMode } from "./types";
 
 export default function App() {
   const { catalog, error: catalogError, loading } = useCatalog();
@@ -35,6 +38,15 @@ export default function App() {
   const [playToken, setPlayToken] = useState(0);
   const [compareRespect, setCompareRespect] = useState(true);
   const preview = usePreview(speciesId, autoPreview, mode);
+  const { audit, start: startAudit } = useAudit();
+  const [auditMode, setAuditMode] = useState<AuditRenderMode>("pan2");
+  const statuses = useMemo(
+    () =>
+      Object.fromEntries(
+        (animalIntel.directory?.animals ?? []).map((a) => [a.slug, a.iucn_status]),
+      ),
+    [animalIntel.directory],
+  );
 
   const species = useMemo(
     () => catalog?.species.find((s) => s.id === speciesId) ?? catalog?.species[0],
@@ -66,13 +78,79 @@ export default function App() {
     refreshHistory();
   };
 
+  // Blind audit: picking an animal also makes it the active species below.
+  const auditAnimal = (id: string, seed = 42) => {
+    setSpeciesId(id);
+    void startAudit(id, seed, auditMode);
+  };
+  const newEncounter = () =>
+    audit.species && auditAnimal(audit.species, Math.floor(Math.random() * 100000));
+  const auditSpecies = catalog.species.find((s) => s.id === audit.species);
+
   const runList = Object.values(runs);
   const anyVideo = runList.some((r) => r.summary?.clips.some((c) => c.video));
 
   return (
     <BentoGrid>
-      <Card span={8} className="masthead">
-        <h1>🦭 What if I approach this animal?</h1>
+      <Card span={12} className="masthead">
+        <h1>🦭 Would you break the law near this animal?</h1>
+        <p>
+          Click an animal. The simulator invents a <b>random</b> encounter — the visitor might keep a
+          respectful distance, crowd in for a selfie, feed it or touch it — and a world model renders
+          it as video. Three <b>blind</b> AI agents then watch only the video and judge what the
+          human did, how the animal reacted and whether a law was broken. Finally their verdict is
+          scored against the simulation's ground truth. Outcomes are <em>potential</em> — not
+          legal advice.
+        </p>
+        <div className="controls-row">
+          <label>
+            Video{" "}
+            <select value={auditMode} onChange={(e) => setAuditMode(e.target.value as AuditRenderMode)}>
+              <option value="pan2">realistic (hosted, cached per encounter)</option>
+              <option value="mock">schematic previs (local, free)</option>
+              <option value="dry">replay existing renders only</option>
+            </select>
+          </label>
+        </div>
+        <AnimalPicker
+          species={catalog.species}
+          statuses={statuses}
+          selected={audit.species}
+          busy={audit.status === "running"}
+          onPick={(id) => auditAnimal(id)}
+        />
+      </Card>
+
+      {audit.status !== "idle" && (
+        <Card span={12}>
+          <div className="audit-head">
+            <h2>
+              Blind audit · {auditSpecies?.name ?? audit.species}{" "}
+              <small className="muted-note">encounter #{audit.seed}</small>
+            </h2>
+            <button onClick={newEncounter} disabled={audit.status === "running"}>
+              🎲 New random encounter
+            </button>
+          </div>
+          {audit.status === "running" && (
+            <div className="spin">
+              generating encounter → rendering video → agents analysing… (a new hosted render can
+              take several minutes; cached encounters are quick)
+            </div>
+          )}
+          {audit.status === "error" && <div className="error-text">{audit.error}</div>}
+          {audit.status === "done" && audit.job?.audit && audit.job.summary && (
+            <AuditResult
+              report={audit.job.audit}
+              summary={audit.job.summary}
+              speciesName={auditSpecies?.name ?? audit.species ?? ""}
+            />
+          )}
+        </Card>
+      )}
+
+      <Card span={8} className="masthead lab-intro">
+        <h2>Scenario lab: what if I approach this animal?</h2>
         <p>
           Agent simulation decides what happens · a world model renders it · a monitor checks the
           video against the sim. Legal outcomes are worded as <em>potential</em> — not legal advice.

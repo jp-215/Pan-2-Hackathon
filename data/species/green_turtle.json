@@ -39,5 +39,19 @@
     "method": "curated_seed (DEPRECATED)",
     "note": "Hand-authored from agency guidance during the hackathon. Run uv run python ingest.py --all (needs APIFY_TOKEN) to replace sourced fields with Apify-crawled government data.",
     "retrieved": null
-  }
+  },
+  "penalties": [
+    {
+      "id": "esa_civil_threatened",
+      "label": "ESA civil penalty (threatened species regulation)",
+      "max_usd": 12000,
+      "per": "violation",
+      "applies_to": [
+        "federal",
+        "possible_federal"
+      ],
+      "source": "16 U.S.C. § 1540(a)(1) (ESA §11(a)(1)): knowing violation of any other regulation issued under the Act (e.g. 4(d) take protections for threatened species) — civil penalty of not more than $12,000 for each violation",
+      "note": "Statutory base amount from the statute text; federal civil penalties are adjusted upward annually for inflation (Federal Civil Penalties Inflation Adjustment Act), so the current maximum is higher. A maximum per violation, not a predicted fine."
+    }
+  ]
 }

@@ -1,0 +1,45 @@
+{
+  "id": "arctic-wolf",
+  "name": "Arctic wolf",
+  "animal_noun": "Arctic wolf",
+  "visitor_noun": "Arctic expedition trekker",
+  "legal_status": [
+    "No sourced legal status in our data for this species"
+  ],
+  "scene_description": "A wide, wind-scoured tundra plain of snow and frost-shattered rock on a high Arctic island, broken by a low rocky ridge and shallow ground depressions under a pale sky.",
+  "animal_appearance": "A heavy-bodied wolf about shoulder-high to a person's thigh with a thick, pure white coat, broad head, short rounded ears, amber eyes, and a long plumed tail carried low.",
+  "pup_appearance": "A stocky, short-legged pup with soft creamy-white fuzz, a blunt muzzle, oversized paws and floppy ears, staying close to the rocks and the adult's flank.",
+  "behavior_visuals": {
+    "resting": "The wolf lies curled in a shallow depression beneath the rocky ridge, tail draped over its muzzle, eyes half-closed, flanks rising slowly as wind riffles its white fur.",
+    "alert": "It lifts its head and swivels its ears forward, amber eyes fixed on the figure, rising to a stand with tail level and body motionless.",
+    "moving_away": "It turns and trots at an easy, loose-jointed pace across the snow, head low and level, glancing back over its shoulder every few strides, paws leaving a neat line of prints.",
+    "fleeing": "It breaks into a long bounding lope, tail streaming straight behind, kicking up sprays of loose snow as it crests the ridge and shrinks to a white speck against the white ground.",
+    "defensive": "It plants itself in front of the pup, head lowered below shoulder level, hackles bristling along its spine, lips peeled back from white teeth, ears flattened and tail stiff as it takes short stiff-legged steps forward.",
+    "left_scene": "Only the empty hollow under the ridge remains, a pressed oval in the snow with a trail of pawprints fading into the drifting white distance."
+  },
+  "retreat_destination": "the rocky ridge and the open snowfield beyond it",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 36.0,
+  "leave_scene_distance_m": 50.0,
+  "animal_speed_m_s": {
+    "moving_away": 2.5,
+    "fleeing": 12.0
+  },
+  "lighting": "Low, slanting polar sun casting long blue shadows across the snow under a thin, hazy sky.",
+  "init_frame": "A wide frame of the frozen tundra: the white wolf lies in a shallow depression beside the rocky ridge in the mid-ground, almost lost against the snow, while a lone parka-clad trekker stands far off on the horizon line.",
+  "fallback_scene": "The wolf rests undisturbed in its hollow under the ridge as the distant trekker crouches far away with a long lens, the two separated by an unbroken expanse of wind-ribbed snow.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/arctic-wolf"
+    ],
+    "retrieved": "2026-12-22T08:26:30Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

@@ -38,6 +38,7 @@ class Pan2NotConfiguredError(Exception):
 
 
 from .config import OUT_DIR as _OUT_DIR
+from .media import ffmpeg
 
 DEFAULT_LOG_PATH = _OUT_DIR / "api_log.jsonl"
 
@@ -51,7 +52,7 @@ def snap_seconds(duration_s: float) -> float:
 
 def _ffmpeg_last_frame(video_path: Path, out_png: Path) -> Path:
     subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.3", "-i", str(video_path),
+        [ffmpeg(), "-y", "-loglevel", "error", "-sseof", "-0.3", "-i", str(video_path),
          "-frames:v", "1", "-update", "1", str(out_png)],
         check=True,
     )

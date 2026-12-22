@@ -17,6 +17,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from .media import ffmpeg
 from .species import SpeciesProfile
 
 W, H = 704, 396
@@ -224,7 +225,7 @@ def _hud(d, scene: _Scene, row: dict, t: float, clip_label: str):
 def _encode(dest: Path, frames) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     proc = subprocess.Popen(
-        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+        [ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
          "-c:v", "libx264", "-pix_fmt", "yuv420p", str(dest)],
         stdin=subprocess.PIPE,

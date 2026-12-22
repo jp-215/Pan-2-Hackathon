@@ -199,3 +199,100 @@ export interface SpeciesIntelResponse {
   intel?: AnimalIntel | null;
   data_source: string;
 }
+
+/** Blind audit (application_layer/audit.py): random encounter -> video ->
+ * blind vision agents -> scored against the sim's ground truth. */
+
+export interface AuditSample {
+  t: number;
+  animal_visible?: boolean | null;
+  behavior?: string | null;
+  action?: string | null;
+  distance_m?: number | null;
+  touching?: boolean | null;
+  feeding?: boolean | null;
+  dog_loose?: boolean | null;
+  dog_harassing?: boolean | null;
+  drone?: boolean | null;
+  loud_music?: boolean | null;
+  crowd?: number | null;
+  ranger?: boolean | null;
+  visible_text?: string[] | null;
+}
+
+export interface AuditViolation {
+  type: string;
+  label: string;
+  t_start: number;
+  t_end: number;
+}
+
+export interface Penalty {
+  id?: string;
+  label: string;
+  max_usd: number | null;
+  per?: string;
+  source: string | null;
+  note?: string | null;
+}
+
+export interface AuditCompliance {
+  rule_applied: ViewingRule & { provenance: "sourced" | "assumption" };
+  violations: AuditViolation[];
+  closest_approach_m: number | null;
+  animal_reacted: boolean;
+  severity: Enforcement["severity"];
+  outcome: string;
+  penalties: Penalty[];
+  disclaimer: string;
+}
+
+export interface AuditTrack {
+  track: AuditSample[];
+  compliance: AuditCompliance;
+}
+
+export interface AuditAgent {
+  label: string;
+  analysis?: string;
+  error?: string;
+}
+
+export interface AuditScores {
+  action_accuracy: number | null;
+  behavior_accuracy: number | null;
+  distance_within_tolerance: number | null;
+  distance_mae_m: number | null;
+  violation_precision: number;
+  violation_recall: number;
+  violation_f1: number;
+  missed_violations: AuditViolation[];
+  false_alarms: AuditViolation[];
+  verdict_match: boolean;
+  overall: number | null;
+}
+
+export interface AuditReport {
+  status: "done" | "partial" | "no_video" | "no_llm" | "agents_skipped";
+  reason?: string;
+  species: string;
+  seed: number;
+  scenario: { plan: SimResult["plan"]; has_pup: boolean; has_dog: boolean; group_size: number };
+  sample_times: number[];
+  frames_analysed?: number;
+  ground_truth: AuditTrack;
+  prediction: AuditTrack | null;
+  scores: AuditScores | null;
+  agents: Record<string, AuditAgent>;
+  video_fidelity: string[];
+  renderer?: string;
+  leaky_video?: boolean;
+  assumptions: Record<string, Assumption>;
+  disclaimer: string;
+}
+
+export interface AuditJobStatus extends JobStatus {
+  audit?: AuditReport;
+}
+
+export type AuditRenderMode = "pan2" | "mock" | "dry";

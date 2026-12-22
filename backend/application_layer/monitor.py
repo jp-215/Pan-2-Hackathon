@@ -17,6 +17,7 @@ from typing import Optional
 
 from pydantic import BaseModel
 
+from .media import ffmpeg
 from .species import SpeciesProfile
 
 MAX_REGENERATIONS = 2
@@ -63,7 +64,7 @@ def sample_frames(video_path: Path, n: int = 3) -> list[bytes]:
         offset = 0.4 + i * 1.2  # seconds from the end: 0.4, 1.6, 2.8
         out = video_path.with_suffix(f".monitor{i}.jpg")
         subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-sseof", f"-{offset}", "-i", str(video_path),
+            [ffmpeg(), "-y", "-loglevel", "error", "-sseof", f"-{offset}", "-i", str(video_path),
              "-frames:v", "1", "-q:v", "4", "-update", "1", str(out)],
             check=True,
         )
