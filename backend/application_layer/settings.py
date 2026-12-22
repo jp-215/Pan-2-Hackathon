@@ -1,7 +1,7 @@
 """Typed application settings.
 
 `config.load_env()` appends everything in .env to os.environ (with the
-REFACTOR-API-KEY -> PAN2_API_KEY aliasing); this module then freezes those
+REACTOR_API_KEY -> PAN2_API_KEY aliasing); this module then freezes those
 values into one typed Settings object. The settings middleware in main.py
 attaches the instance to every request (`request.state.settings`), so routes
 and handlers never reach into os.environ directly.

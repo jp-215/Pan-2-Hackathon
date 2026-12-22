@@ -1,11 +1,21 @@
+# Secrets
+.env
+
+# Runtime artifacts (renders, SQLite DB, API log) — reproducible with seed 42
+out/
+
+# Python (backend/)
 __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
-out/
-.env
+
+# Node (client/)
+node_modules/
+client/dist/
+*.tsbuildinfo
+.vite/
+
+# OS / misc
 .DS_Store
 *.log
-node_modules/
-frontend/dist/
-application_layer/out/

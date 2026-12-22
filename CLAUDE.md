@@ -11,7 +11,7 @@ against the sim. Original spec: `prompt.txt`.
    drifting clips are regenerated (≤2×) then marked `unverified`, never believed.
 2. **Sourced facts vs assumptions are always distinguished.** Legal viewing
    rules live in `data/species/*.json` with citations (badge: SOURCED). Every
-   unsourced number lives in `MODELLING_ASSUMPTIONS` in `application_layer/sim.py`
+   unsourced number lives in `MODELLING_ASSUMPTIONS` in `backend/application_layer/sim.py`
    (badge: MODELLING ASSUMPTION). Never blur the two.
 3. **Enforcement outcomes are always worded "potential" — never legal advice.**
 4. **Clip chains stay ≤ 4** (3×10 s sim clips + 1 aftermath); longer chains
@@ -22,8 +22,9 @@ against the sim. Original spec: `prompt.txt`.
 ## Commands
 
 ```bash
-uv sync && uv run pytest                      # install + 21 tests (sim determinism, branch invariants, caption format, intelligence)
-uv run python run.py --all --dry-run          # simulate 4 preset branches, no network
+# backend — run from backend/
+cd backend && uv sync && uv run pytest        # install + 23 tests (sim determinism, branch invariants, caption format, intelligence)
+uv run python run.py --all --dry-run          # simulate preset branches, no network
 uv run python run.py --all                    # hosted realistic render (cached: only missing clips render)
 uv run python run.py --all --mock             # local schematic previs (WARNING: overwrites hosted renders)
 uv run python run.py --species monk_seal --what-if "what if I feed it?"   # free-text plan (reviewed before run)
@@ -31,24 +32,33 @@ uv run python ingest.py --all                 # refresh species data (Apify craw
 uv run python ingest_ifaw.py                  # scrape ifaw.org/animals (Apify + Claude IUCN extraction) -> data/ifaw/
 uv run python load_mongo.py                   # data/ifaw/ -> MongoDB collections animals / animal-behavior / characteristics
 uv run python mcp_server.py                   # stdio MCP server "animal-intel" over that data (registered in .mcp.json)
-uv run uvicorn server:app --port 8000         # backend (serves frontend/dist + /api + /out)
-cd frontend && npm run dev                    # React dev server on :5173, proxies /api + /out to :8000
-cd frontend && npm run build                  # production bundle -> frontend/dist (tsc strict + vite)
+uv run uvicorn server:app --port 8000         # backend (serves client/dist + /api + /out)
+
+# client
+cd client && npm run dev                      # React dev server on :5173, proxies /api + /out to :8000
+cd client && npm run build                    # production bundle -> client/dist (tsc strict + vite)
+
+# everything in containers (repo root)
+docker compose up --build                     # client :5173 (nginx) + backend :8000; .env bind-mounted
 ```
 
-Everything is cwd-proof: all artifact paths anchor to `config.PROJECT_ROOT`,
-so launching from any directory works (`python application_layer/main.py` included).
+Repo layout: `backend/` (Python project: `application_layer/`, `tests/`, CLI
+scripts, `pyproject.toml`), `client/` (React), `data/` (shared), plus root
+`README.md`, `CLAUDE.md`, `docker-compose.yml`, `.env`, `out/`.
+Everything is cwd-proof: `config.py` anchors `PROJECT_ROOT` (repo root),
+`DATA_DIR`, `OUT_DIR`, `CLIENT_DIST` and `ENV_PATH` — use those, never
+`Path(__file__).parent...` (`python backend/application_layer/main.py` works too).
 
 ## Architecture
 
-**Backend — `application_layer/` (FastAPI microservice layout):**
+**Backend — `backend/application_layer/` (FastAPI microservice layout):**
 - `main.py` — access point. Imports `settings` FIRST (loads every .env var
   before DB/orchestrator/routes exist), attaches `SettingsMiddleware`
-  (`request.state.settings`) + CORS, mounts `routers.api_router`, `/out`, `frontend/dist`.
+  (`request.state.settings`) + CORS, mounts `routers.api_router`, `/out`, `client/dist`.
 - `settings.py` — frozen typed `Settings` built on `config.load_env()`;
   `key_report()` logs which capabilities are configured at startup.
 - `config.py` — stdlib dotenv (`KEY=val` or `KEY: val`, dash→underscore,
-  `REFACTOR-API-KEY` → `PAN2_API_KEY` alias), `PROJECT_ROOT`, `OUT_DIR`, `from_root()`.
+  `REACTOR_API_KEY` → `PAN2_API_KEY` alias), repo-root path anchors, `from_root()`.
 - `routers/` — one APIRouter per domain (catalog/plan/runs), aggregated under `/api`.
 - `handlers/` — business logic per domain; routers delegate here.
 - `models/` — **Pydantic schemas** (the API contract). NOT the ORM.
@@ -89,18 +99,20 @@ so launching from any directory works (`python application_layer/main.py` includ
   stay meaningful inside the 30 s sim. Curated profiles always win over
   generated ones.
 
-**Frontend — `frontend/` (React 18 + TypeScript, Vite, bento-grid UI):**
+**Frontend — `client/` (React 18 + TypeScript, Vite, bento-grid UI):**
 - Service hooks in `src/hooks/`: `useCatalog`, `useBranchRuns` (job polling),
   `usePlanner`, `useRunHistory`. All HTTP via `src/api/client.ts`.
 - Reusable components in `src/components/`: `Card`/`BentoGrid`, `Controls`,
   `VideoPlayer` (chained playback, renderer badges, sim-time callback),
   `TimelineChart` (SVG + playhead synced to video), `Panels`
   (enforcement/consequences/monitor/sources/history), `PlanReview`, `BranchResult`.
-- `src/types.ts` mirrors `application_layer/models/`. Keep them in sync.
+- `src/types.ts` mirrors `backend/application_layer/models/`. Keep them in sync.
 
-## Configuration (.env — gitignored, NEVER commit; template keys documented in README)
+## Configuration (.env — gitignored, NEVER commit; copy from `.env-template`)
 
-- `REFACTOR-API-KEY` — hackathon Reactor key (aliased to `PAN2_API_KEY`). sic: "REFACTOR".
+- `REACTOR_API_KEY` — hackathon Reactor key (`rk_…`), aliased to `PAN2_API_KEY`.
+  Legacy `REFACTOR-API-KEY: …` lines (typo from the original key handout) still work.
+  `.env-template` lists every variable — keep it in sync when adding one.
 - `ANTHROPIC_API_KEY` — free-text planner, vision monitor, ingestion extraction
   (`WHATIF_LLM_MODEL` override, default `claude-opus-5`).
 - `APIFY_TOKEN` — set; used by `ingest.py` and `ingest_ifaw.py`.

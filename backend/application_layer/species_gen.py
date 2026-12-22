@@ -21,10 +21,9 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 from . import intelligence
-from .config import PROJECT_ROOT
 from .species import DATA_DIR, SpeciesProfile, list_species, load_species
 
-GEN_DIR = PROJECT_ROOT / "data" / "species" / "generated"
+GEN_DIR = DATA_DIR / "generated"
 
 # No IFAW page states a legal viewing distance, so generated profiles use this
 # default buffer. It is a MODELLING ASSUMPTION (and labeled as such everywhere),

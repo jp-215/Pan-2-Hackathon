@@ -5,8 +5,8 @@ environment — Reactor/PAN2, Anthropic, Apify, DATABASE_URL) is imported FIRST,
 before the database engine, orchestrator, or any route exists. The settings
 middleware then attaches the frozen Settings object to every request.
 
-Run:  uv run uvicorn server:app --port 8000
-Dev:  cd frontend && npm run dev   (Vite proxies /api and /out here)
+Run:  (from backend/) uv run uvicorn server:app --port 8000
+Dev:  cd client && npm run dev   (Vite proxies /api and /out here)
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import logging
 from pathlib import Path
 
 # Allow running this file directly (`python main.py` from inside
-# application_layer/, or `uvicorn main:app`): put the project root on
+# application_layer/, or `uvicorn main:app`): put backend/ on
 # sys.path and claim our package so the relative imports below resolve.
 if __package__ in (None, ""):
     import sys
@@ -31,12 +31,13 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from .settings import settings  # environment is loaded HERE, before anything else
 
 from .db import init_db          # noqa: E402
+from .config import CLIENT_DIST  # noqa: E402
 from .pipeline import OUT_DIR    # noqa: E402
 from .routers import api_router  # noqa: E402
 
 log = logging.getLogger("whatif")
 
-FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+FRONTEND_DIST = CLIENT_DIST
 
 
 class SettingsMiddleware(BaseHTTPMiddleware):
@@ -68,7 +69,7 @@ def create_app() -> FastAPI:
     if FRONTEND_DIST.exists():
         app.mount("/", StaticFiles(directory=str(FRONTEND_DIST), html=True), name="frontend")
     else:
-        log.warning("frontend/dist not found — build it with `cd frontend && npm run build`")
+        log.warning("client/dist not found — build it with `cd client && npm run build`")
 
     @app.on_event("startup")
     def report_config() -> None:

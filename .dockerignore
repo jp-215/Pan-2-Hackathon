@@ -1,0 +1,9 @@
+.git
+.env
+out
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+client/dist
+**/*.tsbuildinfo
