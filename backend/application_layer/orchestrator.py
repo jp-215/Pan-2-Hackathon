@@ -17,7 +17,7 @@ from .config import from_root
 from .db import get_session, init_db
 from .orm import ClipRecord, MonitorRecord, RunRecord
 from .pipeline import run_branch
-from .models import RunRequest
+from .models import AuditRequest, RunRequest
 
 
 class Orchestrator:
@@ -34,6 +34,13 @@ class Orchestrator:
         with self._lock:
             self._jobs[job_id] = {"status": "running"}
         self._pool.submit(self._execute, job_id, req)
+        return job_id
+
+    def submit_audit(self, req: AuditRequest) -> str:
+        job_id = uuid.uuid4().hex[:12]
+        with self._lock:
+            self._jobs[job_id] = {"status": "running"}
+        self._pool.submit(self._execute_audit, job_id, req)
         return job_id
 
     def status(self, job_id: str) -> Optional[dict]:
@@ -60,6 +67,25 @@ class Orchestrator:
             summary = {**summary, "persist_error": str(e)}
         with self._lock:
             self._jobs[job_id] = {"status": "done", "summary": summary, "result": timeline}
+
+    def _execute_audit(self, job_id: str, req: AuditRequest) -> None:
+        from .audit import run_audit
+
+        try:
+            out = run_audit(req.species, seed=req.seed, dry_run=not req.render, mock=req.mock)
+        except Exception as e:  # surfaced verbatim to the UI
+            with self._lock:
+                self._jobs[job_id] = {"status": "error", "error": str(e)}
+            return
+        summary = out["summary"]
+        try:
+            self._persist(job_id, summary)
+        except Exception as e:
+            logging.getLogger("whatif").warning("audit %s persisted FAILED: %s", job_id, e)
+            summary = {**summary, "persist_error": str(e)}
+        with self._lock:
+            self._jobs[job_id] = {"status": "done", "summary": summary,
+                                  "result": out["result"], "audit": out["audit"]}
 
     # -- persistence -----------------------------------------------------------
 

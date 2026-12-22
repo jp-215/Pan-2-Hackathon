@@ -45,5 +45,44 @@
     "method": "curated_seed (DEPRECATED)",
     "note": "Hand-authored from agency guidance during the hackathon. Run uv run python ingest.py --all (needs APIFY_TOKEN) to replace sourced fields with Apify-crawled government data.",
     "retrieved": null
-  }
+  },
+  "penalties": [
+    {
+      "id": "rcw_infraction",
+      "label": "Washington natural-resource infraction",
+      "max_usd": 500,
+      "per": "infraction",
+      "applies_to": [
+        "state",
+        "possible_federal",
+        "federal"
+      ],
+      "source": "RCW 77.15.740: violating the Southern Resident orca vessel distance rule is a natural-resource infraction ($500 fine, per this profile's sourced viewing-rule note)",
+      "note": "Applies to vessels, including kayaks and paddleboards."
+    },
+    {
+      "id": "esa_civil",
+      "label": "ESA civil penalty (endangered species take)",
+      "max_usd": 25000,
+      "per": "violation",
+      "applies_to": [
+        "federal",
+        "possible_federal"
+      ],
+      "source": "16 U.S.C. § 1540(a)(1) (ESA §11(a)(1)): knowing violations, including take of an endangered species — civil penalty of not more than $25,000 for each violation",
+      "note": "Statutory base amount from the statute text; federal civil penalties are adjusted upward annually for inflation (Federal Civil Penalties Inflation Adjustment Act), so the current maximum is higher. A maximum per violation, not a predicted fine."
+    },
+    {
+      "id": "mmpa_civil",
+      "label": "MMPA civil penalty (marine mammal harassment)",
+      "max_usd": 10000,
+      "per": "violation",
+      "applies_to": [
+        "federal",
+        "possible_federal"
+      ],
+      "source": "16 U.S.C. § 1375(a)(1) (MMPA §105(a)(1)): civil penalty of not more than $10,000 for each violation",
+      "note": "Statutory base amount from the statute text; federal civil penalties are adjusted upward annually for inflation (Federal Civil Penalties Inflation Adjustment Act), so the current maximum is higher. A maximum per violation, not a predicted fine."
+    }
+  ]
 }

@@ -24,7 +24,7 @@ const FACT_ICONS: Record<KeyFact["kind"], string> = {
   speed: "⚡",
 };
 
-function StatusPill({ status }: { status?: string | null }) {
+export function StatusPill({ status }: { status?: string | null }) {
   if (!status) return <span className="status-pill status-unknown">status not stated</span>;
   return <span className={`status-pill ${STATUS_CLASS[status] ?? "status-unknown"}`}>{status}</span>;
 }

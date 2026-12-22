@@ -1,0 +1,45 @@
+{
+  "id": "warthogs",
+  "name": "Warthog",
+  "animal_noun": "warthog",
+  "visitor_noun": "safari guest",
+  "legal_status": [
+    "IUCN Red List: least concern (per IFAW, https://www.ifaw.org/animals/warthogs)"
+  ],
+  "scene_description": "A sun-bleached open savannah of short cropped grass and scattered acacia, with a dusty wallow and an old aardvark burrow mound in the mid-ground.",
+  "animal_appearance": "A barrel-bodied grey-brown pig with sparse bristles, a stiff dark mane along its spine, fleshy warts on its cheeks shielding the eyes, short tufted whiskers, and curved upper tusks sweeping out in a long semicircle above shorter, sharp lower tusks.",
+  "pup_appearance": "Small pinkish-grey piglets with thin bristly coats, oversized heads and no visible tusks, trotting in a tight line close behind the female.",
+  "behavior_visuals": {
+    "resting": "Kneeling on padded forelegs in the short grass, snout rooting at the soil, tail hanging loose, ears flicking at flies.",
+    "alert": "Head snaps up mid-chew, body rises off the knees, ears pricked forward and tail tip twitching as it stares fixedly toward the people.",
+    "moving_away": "Breaks into a stiff-legged trot with tail held straight up like a flag, pausing once or twice to look back before continuing.",
+    "fleeing": "Bolts in a flat-out gallop, tail rigidly vertical, hooves kicking up dust as it beelines for the burrow mound.",
+    "defensive": "Plants its feet, lowers the head to present the curved upper tusks, raises the dorsal mane into a bristling ridge and makes short, grunting lunges forward with the piglets bunched behind it.",
+    "left_scene": "Only the churned patch of rooted soil, a scatter of hoofprints and a drifting haze of dust remain by the empty burrow mound."
+  },
+  "retreat_destination": "the aardvark burrow mound at the edge of the scrub",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 45.0,
+  "animal_speed_m_s": {
+    "moving_away": 2.5,
+    "fleeing": 12.0
+  },
+  "lighting": "Low golden late-afternoon sun throwing long shadows across the pale grass.",
+  "init_frame": "Wide shot across open savannah: the warthog kneels mid-ground rooting in the dust near its burrow, while a safari guest stands small and still at the far edge of frame.",
+  "fallback_scene": "The safari guest watches quietly from the distant track as the warthog grazes on its knees, tail flicking, undisturbed in the golden light.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/warthogs"
+    ],
+    "retrieved": "2026-12-22T08:30:02Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

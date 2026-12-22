@@ -19,6 +19,16 @@ async function handle<T>(res: Response): Promise<T> {
     }
     throw new ApiError(res.status, detail);
   }
+  // A 200 with HTML means /api never reached the backend: the dev server's SPA
+  // fallback answered instead (proxy not active / backend not on :8000).
+  const type = res.headers.get("content-type") ?? "";
+  if (!type.includes("application/json")) {
+    throw new ApiError(
+      res.status,
+      `Expected JSON from ${new URL(res.url).pathname} but got ${type || "no content type"}. ` +
+        "Is the backend running on :8000? In dev, restart `npm run dev` from client/ so the Vite proxy is active.",
+    );
+  }
   return res.json() as Promise<T>;
 }
 

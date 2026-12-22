@@ -8,6 +8,31 @@ photorealistically; a vision-LLM monitor checks every clip against the sim.
 **The simulation is the source of truth. Video never decides outcomes.**
 Legal outcomes are always worded as *potential* — this is not legal advice.
 
+## Blind audit (main flow)
+
+Click an animal in the web UI. The simulator generates a **random** encounter
+(respectful viewing, a selfie at arm's length, feeding, touching, a loose dog, a
+drone…), renders it as video, and three **blind** vision agents watch only the
+video:
+
+| Agent | Reports, per frame (every 2 s) |
+|---|---|
+| Human-behaviour | what the visitor is doing, estimated distance to the animal, touching/feeding/dog |
+| Animal-behaviour | resting → alert → moving away → fleeing / defensive / left the scene |
+| Scene & text | onlookers, drone, loud speaker, ranger, any readable signs |
+
+The same strict rule engine then judges both the agents' observations and the
+simulation's ground truth (any time inside the legal distance is a breach;
+touching, feeding and dog harassment always are), and the UI scores how well
+the agents matched reality. Potential fines are shown only where a sourced
+penalty exists (statutory maxima for ESA/MMPA, the $500 Washington orca
+infraction). Each encounter is cached by seed; **🎲 New random encounter** picks a new one.
+
+```bash
+curl -X POST localhost:8000/api/audit -H 'content-type: application/json' \
+     -d '{"species": "monk_seal", "seed": 7, "render": true}'   # then poll /api/job/{id}
+```
+
 ## Repo layout
 
 ```
@@ -37,7 +62,7 @@ repo root (`application_layer/config.py`), so it works from any directory.
 ```bash
 cd backend && uv sync     # Python 3.11+, uv-managed
 cd client && npm install
-brew install ffmpeg       # frame extraction + the local previs renderer
+# ffmpeg: optional — a bundled binary (imageio-ffmpeg) is used if none is on PATH
 ```
 
 All configuration lives in **`.env`** at the repo root (gitignored — keys only ever live there).
@@ -73,7 +98,7 @@ All backend commands run from `backend/`:
 ```bash
 cd backend
 
-# 1) Tests — sim determinism, branch invariants, caption format, intelligence
+# 1) Tests — sim determinism, branch invariants, captions, intelligence, blind audit
 uv run pytest
 
 # 2) Simulate all preset branches, no network (timelines, events,

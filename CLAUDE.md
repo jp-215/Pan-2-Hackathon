@@ -23,7 +23,7 @@ against the sim. Original spec: `prompt.txt`.
 
 ```bash
 # backend — run from backend/
-cd backend && uv sync && uv run pytest        # install + 23 tests (sim determinism, branch invariants, caption format, intelligence)
+cd backend && uv sync && uv run pytest        # install + 31 tests (sim determinism, branch invariants, captions, intelligence, blind audit)
 uv run python run.py --all --dry-run          # simulate preset branches, no network
 uv run python run.py --all                    # hosted realistic render (cached: only missing clips render)
 uv run python run.py --all --mock             # local schematic previs (WARNING: overwrites hosted renders)
@@ -68,6 +68,18 @@ Everything is cwd-proof: `config.py` anchors `PROJECT_ROOT` (repo root),
 - Sim core: `sim.py` (tick loop dt=0.5 s, 30 s, seeded) + `agents.py` (Visitor
   action plans, copycat Bystanders, Ranger, Animal stress state machine:
   resting→alert→moving_away→fleeing, defensive for mother-with-pup <5 m).
+- `audit.py` — **blind audit** (the UI's main flow, `POST /api/audit`): seeded
+  `random_scenario()` (hidden plan) → sim → render (`out/<sp>/audit_<seed>/`,
+  cached by seed) → 15 frames (every 2 s) → three BLIND Claude-vision agents
+  (human actions + distance, animal behaviour, scene/visible text) that never see
+  the plan/timeline/rule → `assess_compliance()` — ONE deterministic strict-rule
+  engine applied to both the agents' track and the sim's ground-truth track →
+  `score()` (action/behaviour accuracy, distance ±50%, violation P/R/F1, verdict
+  match). No LLM decides legality or fines: fines come only from sourced
+  `penalties` in `data/species/*.json` (statutory maxima; species without them
+  show "no sourced penalty data"). `AUDIT_ASSUMPTIONS` are badged assumptions.
+- `media.py` — `ffmpeg()` resolves system ffmpeg, else the imageio-ffmpeg
+  bundled binary; ALL video subprocesses go through it (no ffprobe needed).
 - `prompts.py` — THE single caption module (PAN 2 `refined_prompt` JSON format
   from ifm-ai/PAN2 examples.json). All caption-format knowledge stays here.
 - `pan2_client.py` — ALL render-protocol code: `Pan2Client` (Reactor
@@ -102,6 +114,9 @@ Everything is cwd-proof: `config.py` anchors `PROJECT_ROOT` (repo root),
 **Frontend — `client/` (React 18 + TypeScript, Vite, bento-grid UI):**
 - Service hooks in `src/hooks/`: `useCatalog`, `useBranchRuns` (job polling),
   `usePlanner`, `useRunHistory`. All HTTP via `src/api/client.ts`.
+- Blind audit UI: `AnimalPicker` (click-an-animal grid) → `useAudit` → `AuditResult`
+  (agents vs ground truth, verdicts + potential fines, frame-by-frame table, scenario reveal).
+  The older preset-branch tools live below it as the "Scenario lab".
 - Reusable components in `src/components/`: `Card`/`BentoGrid`, `Controls`,
   `VideoPlayer` (chained playback, renderer badges, sim-time callback),
   `TimelineChart` (SVG + playhead synced to video), `Panels`

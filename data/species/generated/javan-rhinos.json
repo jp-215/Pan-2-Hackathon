@@ -1,0 +1,45 @@
+{
+  "id": "javan-rhinos",
+  "name": "Javan rhino",
+  "animal_noun": "Javan rhino",
+  "visitor_noun": "park ranger-escorted visitor",
+  "legal_status": [
+    "IUCN Red List: critically endangered (per IFAW, https://www.ifaw.org/animals/javan-rhinos)"
+  ],
+  "scene_description": "A humid clearing in the dense lowland rainforest of Ujung Kulon National Park, where a muddy wallow sits among tall grasses, bamboo thickets, and a wall of dripping green bush.",
+  "animal_appearance": "A massive, dusky grey rhino nearly 3.2 metres long and bulky as a small truck, its hide folded into armour-like plates with a mosaic of pebbled skin, small dark eyes, a prehensile upper lip, and — if a male — a single stubby black horn under 20 centimetres at the snout tip, while females are entirely hornless.",
+  "pup_appearance": "A single calf, perhaps waist-high to its mother and smoother-skinned with softer grey folds and no horn, shadowing her flank closely and rarely straying more than a body-length from her.",
+  "behavior_visuals": {
+    "resting": "Half-submerged in the mud wallow, flanks caked in drying grey clay, ears swivelling slowly while it chews leaves and shoots pulled from the bush edge.",
+    "alert": "Head lifts clear of the mud, ears rotate forward and lock toward the sound, nostrils flare and the whole body goes rigid and motionless, chewing stopped.",
+    "moving_away": "Heaves up out of the wallow with a sucking slap of mud and walks off at a steady stiff-legged pace, shoulders rolling, pushing straight into the bamboo with heavy swishing of stems.",
+    "fleeing": "Bolts in a surprisingly quick heavy trot-to-gallop, mud spraying from its feet, crashing a tunnel through the thick bush with branches snapping and bamboo whipping shut behind it.",
+    "defensive": "Turns square-on with head lowered and snout tilted up, ears pinned back, snorting hard through flared nostrils and making short stamping lunges forward while keeping a calf tucked behind its bulk.",
+    "left_scene": "An empty churned wallow with water still slopping back into deep oval footprints, a flattened trail of bent grass and broken bamboo leading into the forest wall, flies drifting over the mud."
+  },
+  "retreat_destination": "the dense bamboo and bush at the forest edge",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 36.0,
+  "leave_scene_distance_m": 30.0,
+  "animal_speed_m_s": {
+    "moving_away": 1.6,
+    "fleeing": 8.5
+  },
+  "lighting": "Flat, humid midday light filtered green through the rainforest canopy, with bright hazy patches on the open mud of the wallow.",
+  "init_frame": "Wide shot across the steaming clearing: the rhino lies mid-ground in its mud wallow among tall grass, and far across the open ground a lone visitor stands half-hidden at the treeline with a camera.",
+  "fallback_scene": "The visitor stays crouched at the far edge of the clearing behind a screen of leaves, watching quietly through binoculars as the rhino wallows, flicks mud over its back, and feeds undisturbed on low shoots.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/javan-rhinos"
+    ],
+    "retrieved": "2026-12-22T08:28:11Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}
