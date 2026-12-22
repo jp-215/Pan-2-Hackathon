@@ -1,0 +1,30 @@
+# What-if Endangered Species Encounter Simulator
+#   docker compose up --build   ->  UI on http://localhost:5173, API on :8000
+# Secrets come from the gitignored .env at the repo root.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data   # species/IFAW data (ingestion writes back here)
+      - ./out:/app/out     # renders + SQLite DB persist across restarts
+      # .env is mounted rather than passed via env_file so the backend's own
+      # loader parses it (it also accepts legacy `KEY: value` lines).
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false
+
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend

@@ -27,13 +27,13 @@ from typing import Optional
 import httpx
 from pydantic import BaseModel, Field
 
-from .config import PROJECT_ROOT
+from .config import DATA_DIR
 
 APIFY_ACTOR = "apify~website-content-crawler"
 APIFY_BASE = "https://api.apify.com/v2"
 
 INDEX_URL = "https://www.ifaw.org/animals"
-IFAW_DIR = PROJECT_ROOT / "data" / "ifaw"
+IFAW_DIR = DATA_DIR / "ifaw"
 
 # IUCN Red List categories, longest first so "critically endangered" wins over
 # "endangered" when both would match at the same spot.

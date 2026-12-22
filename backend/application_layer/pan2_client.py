@@ -9,8 +9,8 @@ for those, see SpacePan2Client below (needs HF PRO).
 
 Config via env vars (or the project .env file):
   PAN2_URL      base URL           (default https://api.reactor.inc)
-  PAN2_API_KEY  API key            (also reads REACTOR_API_KEY / the
-                                    REFACTOR-API-KEY line in .env)
+  PAN2_API_KEY  API key            (set via REACTOR_API_KEY in .env;
+                                    legacy REFACTOR-API-KEY also works)
   PAN2_MODEL    generation model   (default reactor/fast-h3-omni)
 
 Dry-run mode writes the caption entries and would-be request JSON to disk and

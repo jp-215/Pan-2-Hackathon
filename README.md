@@ -11,46 +11,72 @@ Legal outcomes are always worded as *potential* — this is not legal advice.
 ## Repo layout
 
 ```
-application_layer/   backend microservice: router.py (API) -> handlers.py (business
-                     logic) -> orchestrator.py (job lifecycle + persistence);
-                     models.py (SQLAlchemy ORM) + schemas.py (Pydantic contract);
-                     main.py loads ALL env vars from .env before the app boots;
-                     plus the sim engine, captions, render clients, monitor, ingestion
-frontend/            React + TypeScript (Vite): bento-grid UI, reusable components,
-                     typed service hooks (useCatalog/useBranchRuns/usePlanner/useRunHistory)
-data/species/        species profiles (sourced rules + provenance; refreshed by ingest.py)
-run.py               CLI — simulate & render branches
-ingest.py            CLI — refresh species data from government sites (Apify + Claude)
-server.py            thin shim -> application_layer.main:app
-prerender.py         batch-render all preset branches (demo fallback assets)
-tests/               sim determinism, branch invariants, caption format
-out/                 per-run artifacts + SQLite DB (gitignored)
+backend/             Python project (uv): pyproject.toml, uv.lock, tests/
+  application_layer/   FastAPI service: routers/ -> handlers/ -> orchestrator.py;
+                       models/ (Pydantic contract) + orm.py (SQLAlchemy); sim engine,
+                       captions, render clients, vision monitor, ingestion, IFAW intel
+  run.py               CLI — simulate & render branches
+  server.py            thin shim -> application_layer.main:app
+  ingest.py            refresh species data from government sites (Apify + Claude)
+  ingest_ifaw.py       scrape ifaw.org/animals -> data/ifaw/
+  load_mongo.py        data/ifaw/ -> MongoDB
+  mcp_server.py        stdio MCP server "animal-intel" (registered in .mcp.json)
+  prerender*.py        batch-render preset branches / habitat previews
+client/              React + TypeScript (Vite) bento-grid UI
+data/                species profiles (sourced rules + provenance) + IFAW scrape cache
+docker-compose.yml   backend (:8000) + client (nginx, :5173)
+.env                 secrets (gitignored) — read by the backend from the repo root
+out/                 runtime artifacts + SQLite DB (gitignored)
 ```
+
+The backend resolves `data/`, `out/`, `.env` and `client/dist` relative to the
+repo root (`application_layer/config.py`), so it works from any directory.
 
 ## Setup
 
 ```bash
-uv sync            # installs everything (Python 3.11+, uv-managed)
-brew install ffmpeg  # needed for frame extraction and the local previs renderer
+cd backend && uv sync     # Python 3.11+, uv-managed
+cd client && npm install
+brew install ffmpeg       # frame extraction + the local previs renderer
 ```
 
-All configuration lives in **`.env`** (gitignored — keys only ever live there):
+All configuration lives in **`.env`** at the repo root (gitignored — keys only ever live there).
+Start from the template and fill in what you have — every key is optional:
+
+```bash
+cp .env-template .env
+```
 
 | Variable | Needed for | Notes |
 |---|---|---|
-| `REFACTOR-API-KEY` | hosted realistic rendering | hackathon Reactor key (aliased to `PAN2_API_KEY`) |
+| `REACTOR_API_KEY` | hosted realistic rendering | Reactor key (`rk_…`) issued for the hackathon |
 | `ANTHROPIC_API_KEY` | free-text planner, vision monitor, ingestion extraction | |
-| `APIFY_TOKEN` | `ingest.py` web crawling | create at apify.com → Settings → API tokens |
+| `APIFY_TOKEN` | `ingest.py` / `ingest_ifaw.py` web crawling | create at apify.com → Settings → API tokens |
+| `MONGO_DB_CONNECTION_STRING` | IFAW animal intelligence | optional; falls back to `data/ifaw/` |
 | `PAN2_URL` / `PAN2_MODEL` | optional overrides | default `https://api.reactor.inc` / `reactor/fast-h3-omni` |
 | `WHATIF_LLM_MODEL` | optional Claude override | default `claude-opus-5` |
+| `DATABASE_URL` | optional | default SQLite `out/whatif.db` |
+
+## Run with Docker
+
+```bash
+cp .env-template .env         # must exist (it is bind-mounted read-only)
+docker compose up --build     # UI: http://localhost:5173   API: http://localhost:8000
+```
+
+`data/` and `out/` are mounted as volumes, so renders and ingested data persist.
 
 ## Run everything from the CLI
 
+All backend commands run from `backend/`:
+
 ```bash
-# 1) Tests — sim determinism, branch invariants, caption format
+cd backend
+
+# 1) Tests — sim determinism, branch invariants, caption format, intelligence
 uv run pytest
 
-# 2) Simulate all four preset branches, no network (timelines, events,
+# 2) Simulate all preset branches, no network (timelines, events,
 #    enforcement, captions written to out/)
 uv run python run.py --all --dry-run --seed 42
 
@@ -78,7 +104,14 @@ uv run python prerender.py --mock   # local previs
 
 # 8) Web UI — side-by-side branches, synced timelines, sources panel
 uv run uvicorn server:app --port 8000
-# open http://127.0.0.1:8000/  (default mode replays existing renders)
+# open http://127.0.0.1:8000/  (serves client/dist; default mode replays existing renders)
+```
+
+Frontend dev server (hot reload, proxies `/api` and `/out` to :8000):
+
+```bash
+cd client && npm run dev     # http://localhost:5173
+cd client && npm run build   # production bundle -> client/dist
 ```
 
 Per-branch artifacts land in `out/<species>/<branch>/`: `timeline.json`
@@ -103,7 +136,7 @@ quotes, confidence). The shipped seed profiles are marked
 `curated_seed (DEPRECATED)` until the first ingestion run replaces them.
 Everything *not* legally sourced (stress rates, crowd growth, ranger delay,
 season curve) is a **MODELLING ASSUMPTION**, declared in
-`application_layer/sim.py` and badged in the UI.
+`backend/application_layer/sim.py` and badged in the UI.
 
 ## Renderers
 

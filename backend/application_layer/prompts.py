@@ -11,8 +11,8 @@ subjects_lifecycle, init_frame_visual_description, events, quality.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
+from .config import DATA_DIR
 from .species import SpeciesProfile
 
 CLIP_SECONDS = 10.0
@@ -31,7 +31,7 @@ QUALITY = {
 }
 CAMERA_STATIC = [{"time_range_sec": None, "camera_motion": ["static"]}]  # range filled per event
 
-_NEGATIVE_TEMPLATE_PATH = Path(__file__).resolve().parent.parent / "data" / "negative_prompt.json"
+_NEGATIVE_TEMPLATE_PATH = DATA_DIR / "negative_prompt.json"
 
 
 def _state_at(result: dict, t: float) -> dict:

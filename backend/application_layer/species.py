@@ -11,7 +11,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "species"
+from .config import DATA_DIR as _DATA_ROOT
+
+DATA_DIR = _DATA_ROOT / "species"
 
 
 @dataclass(frozen=True)
