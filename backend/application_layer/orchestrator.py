@@ -72,7 +72,12 @@ class Orchestrator:
         from .audit import run_audit
 
         try:
-            out = run_audit(req.species, seed=req.seed, dry_run=not req.render, mock=req.mock)
+            def progress(stage: str) -> None:
+                with self._lock:
+                    self._jobs[job_id] = {"status": "running", "stage": stage}
+
+            out = run_audit(req.species, seed=req.seed, dry_run=not req.render, mock=req.mock,
+                            progress=progress)
         except Exception as e:  # surfaced verbatim to the UI
             with self._lock:
                 self._jobs[job_id] = {"status": "error", "error": str(e)}

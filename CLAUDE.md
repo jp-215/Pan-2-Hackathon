@@ -111,16 +111,22 @@ Everything is cwd-proof: `config.py` anchors `PROJECT_ROOT` (repo root),
   stay meaningful inside the 30 s sim. Curated profiles always win over
   generated ones.
 
-**Frontend — `client/` (React 18 + TypeScript, Vite, bento-grid UI):**
-- Service hooks in `src/hooks/`: `useCatalog`, `useBranchRuns` (job polling),
-  `usePlanner`, `useRunHistory`. All HTTP via `src/api/client.ts`.
-- Blind audit UI: `AnimalPicker` (click-an-animal grid) → `useAudit` → `AuditResult`
-  (agents vs ground truth, verdicts + potential fines, frame-by-frame table, scenario reveal).
-  The older preset-branch tools live below it as the "Scenario lab".
-- Reusable components in `src/components/`: `Card`/`BentoGrid`, `Controls`,
-  `VideoPlayer` (chained playback, renderer badges, sim-time callback),
-  `TimelineChart` (SVG + playhead synced to video), `Panels`
-  (enforcement/consequences/monitor/sources/history), `PlanReview`, `BranchResult`.
+**Frontend — `client/` (React 18 + TypeScript, Vite) — "Wild Encounter Lab":**
+- One scrolling page in three sections (design canvas: claude.ai artifact
+  "Endangered species encounter dashboard"): **1 · Meet the animal**
+  (`AnimalPicker` list + `SpeciesProfile`: habitat preview/banner, status,
+  sourced-vs-assumed distance rules, behaviour ladder, IFAW bio) → **2 · Watch
+  the encounter** (`EncounterSection`: chained video, clip fidelity, distance
+  chart, pipeline steps, roll button, hidden-script reveal) → **3 · Did they
+  break the law?** (`AnalysisSection`: scores, agents-vs-truth verdicts,
+  potential fines, behavioural analysis, frame table, sourced vs assumptions).
+  Clicking an animal opens its profile AND starts its blind audit (seed 42).
+- Audience switch (`src/audience.tsx`): Everyone / Young explorer / Scientist.
+  Wrap copy in `<Kid>` (plain sentences) and `<Sci>` (detail); every agent also
+  returns a `kid_summary`. Theme: Fredoka display, Inter body, IBM Plex Mono data.
+- The older preset-branch tools live in a collapsible "Scenario lab" at the bottom.
+- Service hooks in `src/hooks/`: `useCatalog`, `useAudit`, `useBranchRuns` (job polling),
+  `usePlanner`, `useRunHistory`, `usePreview`. All HTTP via `src/api/client.ts`.
 - `src/types.ts` mirrors `backend/application_layer/models/`. Keep them in sync.
 
 ## Configuration (.env — gitignored, NEVER commit; copy from `.env-template`)

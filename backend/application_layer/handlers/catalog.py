@@ -18,6 +18,8 @@ def get_catalog() -> CatalogResponse:
             scene_description=sp.scene_description,
             provenance=sp.raw.get("provenance"),
             origin="curated",
+            animal_appearance=sp.animal_appearance,
+            behavior_visuals=sp.behavior_visuals,
         ))
     species.extend(SpeciesMeta(**e) for e in catalog_entries())
     return CatalogResponse(

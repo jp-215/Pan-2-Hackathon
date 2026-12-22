@@ -1,0 +1,45 @@
+{
+  "id": "orangutans",
+  "name": "Orangutan",
+  "animal_noun": "orangutan",
+  "visitor_noun": "trekker",
+  "legal_status": [
+    "IUCN Red List: critically endangered (per IFAW, https://www.ifaw.org/animals/orangutans)"
+  ],
+  "scene_description": "A dense Bornean lowland rainforest clearing where buttressed dipterocarp trunks rise into a tangled green canopy above a leaf-littered forest floor and curtains of liana.",
+  "animal_appearance": "A large reddish-brown great ape with shaggy long hair, a broad dark face, and very long powerful arms with curved hands and feet, hanging in the mid-canopy about the height of a tall man when upright.",
+  "pup_appearance": "A small infant with sparse ginger fur, pale ringed face and oversized eyes, clinging to its mother's flank and hair with tiny curled fingers.",
+  "behavior_visuals": {
+    "resting": "The orangutan sits wedged in a fork of branches, slowly pulling fruit and leaves toward its mouth, one long arm hooked overhead, occasionally rearranging a leafy branch into a makeshift shelter.",
+    "alert": "It stops chewing and turns its face fully toward the sound, lips pursing into a sharp kiss-squeak, body still and both hands gripping the branch as it stares down through the foliage.",
+    "moving_away": "It rises and clambers hand over hand along the branch, swaying the limb to bridge to the next tree, drifting steadily higher and deeper into the canopy with soft belching calls.",
+    "fleeing": "It swings rapidly through the canopy in long arm-over-arm arcs, branches whipping and leaves raining down, pausing only to launch to the next tree and vanishing behind dense foliage.",
+    "defensive": "With an infant clinging to her, she turns to face the intruder, shakes the branches violently with both arms, snaps off a dead limb and drops it, mouth open in loud kiss-squeaks and a deep resonating call.",
+    "left_scene": "An empty swaying branch with freshly stripped fruit skins and a few drifting leaves falling through shafts of light, the canopy still trembling where she passed."
+  },
+  "retreat_destination": "the high canopy deeper in the forest interior",
+  "viewing_rule": {
+    "min_distance_m": 25.0,
+    "tier": "guideline",
+    "source": "MODELLING ASSUMPTION — default safe-viewing buffer; no sourced viewing rule for this species in our data",
+    "note": "Pick a curated species (monk seal, green turtle, orca) for legally sourced distances."
+  },
+  "mother_pup_rule": null,
+  "start_distance_m": 35.0,
+  "leave_scene_distance_m": 40.0,
+  "animal_speed_m_s": {
+    "moving_away": 0.8,
+    "fleeing": 3.0
+  },
+  "lighting": "Soft, humid morning light filtering in dappled green shafts through the dense canopy, with mist hanging between the trunks.",
+  "init_frame": "A wide frame of the rainforest shows the reddish orangutan seated in a mid-ground tree fork among green foliage, while a lone trekker stands far away on a muddy trail at the edge of the clearing, small between the buttress roots.",
+  "fallback_scene": "The trekker remains on the distant trail, binoculars raised and quiet, as the orangutan continues feeding undisturbed in the canopy and gradually drapes a large leaf over its head against the drizzle.",
+  "provenance": {
+    "method": "generated_from_ifaw_intel + claude",
+    "urls": [
+      "https://www.ifaw.org/animals/orangutans"
+    ],
+    "retrieved": "2026-12-22T08:47:09Z",
+    "note": "Descriptive fields AI-written from the IFAW page text. The viewing rule and all distances/speeds are MODELLING ASSUMPTIONS, not sourced rules."
+  }
+}

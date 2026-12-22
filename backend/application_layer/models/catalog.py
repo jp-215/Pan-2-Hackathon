@@ -17,6 +17,10 @@ class SpeciesMeta(BaseModel):
     # "ifaw": scraped directory animal; profile generated on first run,
     #         viewing rule is a MODELLING ASSUMPTION default.
     origin: str = "curated"
+    # Descriptive profile fields (curated, or IFAW once generated) for the
+    # species card: appearance text + per-behaviour-state visual description.
+    animal_appearance: Optional[str] = None
+    behavior_visuals: Optional[dict[str, str]] = None
 
 
 class Assumption(BaseModel):

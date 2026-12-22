@@ -6,6 +6,8 @@ export interface AuditState {
   status: "idle" | "running" | "done" | "error";
   species?: string;
   seed?: number;
+  /** While running: the backend's current stage (audit.AUDIT_STAGES). */
+  stage?: string;
   job?: AuditJobStatus;
   error?: string;
 }
@@ -34,6 +36,7 @@ export function useAudit() {
         if (generation.current !== gen) return;
         if (job.status === "done") return set({ status: "done", species, seed, job });
         if (job.status === "error") return set({ status: "error", species, seed, error: job.error });
+        set({ status: "running", species, seed, stage: job.stage ?? undefined });
         await new Promise((r) => setTimeout(r, POLL_MS));
       }
     } catch (e) {

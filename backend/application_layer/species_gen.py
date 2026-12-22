@@ -179,4 +179,11 @@ def catalog_entries() -> list[dict]:
                            "retrieved": a.get("retrieved")},
             "origin": "ifaw",
         })
+        if generated:  # descriptive fields for the species card, once they exist
+            try:
+                prof = json.loads((GEN_DIR / f"{a['slug']}.json").read_text())
+                entries[-1]["animal_appearance"] = prof.get("animal_appearance")
+                entries[-1]["behavior_visuals"] = prof.get("behavior_visuals")
+            except (OSError, ValueError):
+                pass
     return sorted(entries, key=lambda e: e["name"].lower())
